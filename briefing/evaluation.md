@@ -4,12 +4,14 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The core gym metric is the variational pretraining objective, reported as negative ELBO on masked frames. Lower is better. The score also reports improvement versus the HuBERT-style hard-assignment reference, where higher is better, and the number of pretraining epochs as a resource constraint.
+
+The full paper additionally evaluates frozen representations with phone error rate, speaker verification equal error rate, f0 RMSE, ASR character error rate, and ASR word error rate. Those are recorded as reference context but are not required for the scaled core experiment in this workspace.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The primary baseline is a HuBERT-style objective with an offline k-means codebook and hard cluster targets. The proposed target is a system that improves the same predictive objective while keeping model scale, data split, and epoch count fixed.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/reproduce.sh` to train the compared systems on the scaled LibriSpeech `dev-clean` setup, then `scripts/evaluate.sh` to read the method artifacts and write `scoring/scores.json`. Evaluation code must only read artifacts under `checkpoints/`; it must not import the training implementation.

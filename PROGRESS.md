@@ -2,36 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis, briefing files, scoring reference, method implementation, evaluation script, and container setup are in place.
+- `python validate.py` passes before the first job submission.
+- LibriSpeech `dev-clean` was downloaded into `data/downloads/` for the scaled reproduction.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. The first job will train the HuBERT-style hard-assignment objective and Masked-VPC Gumbel objective, then write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first GPU job end to end.
+- Inspect whether Masked-VPC improves negative ELBO over the HuBERT-style reference on the scaled LibriSpeech setup.
+- If the claim holds, mark `core_claim`; if not, debug hyperparameters, scale, or training length and resubmit.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Local login-node Python does not have the required ML packages, so only syntax checks and validator checks were run locally. Actual training is deferred to the compute job.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper pretrains 12-layer BASE models on LibriSpeech 360h for 150 epochs. This workspace uses a scaled 2-layer Transformer on LibriSpeech `dev-clean` for the first core-claim run to fit the available budget while preserving the same masked predictive coding procedure, log-Mel preprocessing, hard HuBERT reference, soft-min VPC assignment, Gumbel expectation estimator, and joint codebook optimization.

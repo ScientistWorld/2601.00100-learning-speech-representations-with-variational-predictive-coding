@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "First GPU smoke/full scaled run: train HuBERT Obj and Masked-VPC Gumbel on LibriSpeech dev-clean, evaluate negative ELBO, and compare scores."

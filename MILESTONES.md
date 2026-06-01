@@ -15,7 +15,9 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-01 21:26] - none
+- Read the paper and identified the core reproducible claim: Masked-VPC with soft latent assignments and joint codebook optimization should improve the masked predictive negative ELBO over a HuBERT-style hard offline codebook.
+- Implemented a scaled LibriSpeech reproduction pipeline and prepared the first GPU job; no method run has completed yet.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.
