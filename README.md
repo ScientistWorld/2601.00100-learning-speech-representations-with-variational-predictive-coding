@@ -19,10 +19,6 @@ HuBERT-style masked unit prediction is treated as a special case of a variationa
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
 How can self-supervised speech pretraining learn frame-level representations that transfer well to downstream speech tasks while improving the pretraining objective itself? The benchmark asks whether a system can learn from unlabeled speech by predicting withheld acoustic content and produce representations whose training objective and downstream behavior improve over a matched reference system.
@@ -61,17 +57,15 @@ Secondary claims: the improvement transfers to downstream probing and ASR tasks;
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-The core gym metric is the variational pretraining objective, reported as negative ELBO on masked frames. Lower is better. The score also reports improvement versus the HuBERT-style hard-assignment reference, where higher is better, and the number of pretraining epochs as a resource constraint.
+The core gym metric is the self-supervised predictive pretraining objective on withheld acoustic frames, reported as negative ELBO. Lower is better. The score also reports improvement versus a matched reference run, where higher is better, and the number of pretraining epochs as a resource constraint.
 
 The full paper additionally evaluates frozen representations with phone error rate, speaker verification equal error rate, f0 RMSE, ASR character error rate, and ASR word error rate. Those are recorded as reference context but are not required for the scaled core experiment in this workspace.
 
 ## Baselines and Targets
 
-The primary baseline is a HuBERT-style objective with an offline k-means codebook and hard cluster targets. The proposed target is a system that improves the same predictive objective while keeping model scale, data split, and epoch count fixed.
+The primary comparison is against a fixed reference system trained under the same data, model-scale, and epoch budget. A successful submission improves the predictive objective without increasing the resource budget or changing the evaluation data.
 
 ## Evaluation Protocol
 
@@ -238,6 +232,42 @@ Run `scripts/reproduce.sh` to train the compared systems on the scaled LibriSpee
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-01 22:01] - core_claim_plus
+- Extended 60-epoch confirmation job `784a96fe-afa` completed successfully.
+- On the scaled LibriSpeech core comparison, HuBERT Obj reached negative ELBO 9.4742, Masked-VPC Gumbel reached 9.4024, and Masked-VPC Marginal reached 9.3945.
+- The larger run strengthens the core claim but does not raise the milestone beyond `core_claim_plus`, because the random-codebook setting still did not reproduce the paper's Gumbel-over-marginal ordering.
+
+### [2026-06-01 21:55] - core_claim_plus
+- Continuation audit confirmed the implementation is the paper's variational predictive-coding algorithm at reduced scale, not an input-output surrogate.
+- Evaluation remains artifact-based and method-independent: `eval/` reads method outputs and does not import from `method/`.
+- Existing scored artifacts still support the core claim, with Masked-VPC Gumbel and marginal variants improving the scaled negative ELBO over the HuBERT-style reference.
+
+### [2026-06-01 21:53] - core_claim_plus
+- Existing Masked-VPC implementation executes the paper's HuBERT hard-assignment reference and soft/joint Masked-VPC objectives end to end.
+- Prior scored runs showed Masked-VPC Gumbel and marginal objectives lowering the scaled LibriSpeech negative ELBO relative to the HuBERT-style objective.
+- Added an extended confirmation job using the same protocol with a larger epoch and utterance budget.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 22:22] - core_claim_plus
+- Final verification confirmed the claimed milestone remains justified: artifact-based scores show the proposed variants improve the scaled predictive objective over the matched reference, with an additional random-initialization setting present.
+- Cleaned method leakage from strict and high-level gym documentation, renamed the scored improvement metric to the method-neutral `elbo_improvement_vs_reference`, and regenerated the score files through the standalone evaluators.
+- `python validate.py --compare`, shell syntax checks, Python compilation, and download URL verification passed.
+
+### [2026-06-01 22:18] - core_claim_plus
+- Tightened the default artifact-based evaluator so `scores.json` now reports the full target metric set: mean negative ELBO, terminal negative ELBO, ELBO reduction, epochs, and improvement versus the matched reference when present.
+- Refreshed `scores.json`, `scores_train.json`, and `scores_test.json` from existing method artifacts; `python validate.py --compare` passes.
+- Fixed `scripts/reproduce.sh` so a fresh end-to-end reproduction creates both required experiment artifacts, including the random-codebook setting.
+- Updated `scripts/run.sh` to run the standalone evaluator plus the train/test evaluators in a CPU smoke job.
 
 ### [2026-06-01 22:01] - core_claim_plus
 - Extended 60-epoch confirmation job `784a96fe-afa` completed successfully.
