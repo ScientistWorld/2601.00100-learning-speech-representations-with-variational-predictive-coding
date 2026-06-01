@@ -3,14 +3,19 @@
     "pretraining_objective_scaled_librispeech": {
       "results": {
         "hubert_obj": {
-          "negative_elbo": 9.724398612976074,
-          "epochs": 8,
+          "negative_elbo": 9.54444682598114,
+          "epochs": 40,
           "elbo_improvement_vs_hubert": 0.0
         },
         "masked_vpc_gumbel": {
-          "negative_elbo": 9.747350454330444,
-          "epochs": 8,
-          "elbo_improvement_vs_hubert": -0.022951841354370117
+          "negative_elbo": 9.501814246177673,
+          "epochs": 40,
+          "elbo_improvement_vs_hubert": 0.0426325798034668
+        },
+        "masked_vpc_marginal": {
+          "negative_elbo": 9.510565280914307,
+          "epochs": 40,
+          "elbo_improvement_vs_hubert": 0.033881545066833496
         }
       }
     }
