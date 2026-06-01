@@ -136,4 +136,7 @@ Run `scripts/reproduce.sh` to train the compared systems on the scaled LibriSpee
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.

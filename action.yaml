@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Core VPC claim reproduced on two scaled LibriSpeech settings; random-init VPC setting also runs, but does not reproduce the paper's Gumbel-over-marginal ordering at this scale."
+milestone: core_claim
+notes: ""
