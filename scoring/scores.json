@@ -3,31 +3,31 @@
     "pretraining_objective_scaled_librispeech": {
       "results": {
         "hubert_obj": {
-          "negative_elbo": 9.593260288238525,
-          "epochs": 30,
+          "negative_elbo": 9.474153101444244,
+          "epochs": 60,
           "elbo_improvement_vs_hubert": 0.0
         },
         "masked_vpc_gumbel": {
-          "negative_elbo": 9.57802677154541,
-          "epochs": 30,
-          "elbo_improvement_vs_hubert": 0.015233516693115234
+          "negative_elbo": 9.402425825595856,
+          "epochs": 60,
+          "elbo_improvement_vs_hubert": 0.07172727584838867
         },
         "masked_vpc_marginal": {
-          "negative_elbo": 9.5749032497406,
-          "epochs": 30,
-          "elbo_improvement_vs_hubert": 0.018357038497924805
+          "negative_elbo": 9.394467234611511,
+          "epochs": 60,
+          "elbo_improvement_vs_hubert": 0.07968586683273315
         }
       }
     },
     "pretraining_objective_random_init_scaled_librispeech": {
       "results": {
         "masked_vpc_gumbel": {
-          "negative_elbo": 13.782873511314392,
-          "epochs": 30
+          "negative_elbo": 13.2002112865448,
+          "epochs": 60
         },
         "masked_vpc_marginal": {
-          "negative_elbo": 13.754581212997437,
-          "epochs": 30
+          "negative_elbo": 13.183270812034607,
+          "epochs": 60
         }
       }
     }
