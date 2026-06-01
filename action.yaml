@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Even/odd trajectory split; 23 train metrics, 23 test metrics; primary negative-ELBO train/test gaps 0.0079-0.0100 main and 0.0255-0.0285 random-init; no saturation or missing scores."
+milestone: core_claim_plus
+notes: "Core claim supported: Masked-VPC variants lower scaled LibriSpeech negative ELBO versus HuBERT under matched 60-epoch budget; split eval complete with 23 train metrics and 23 test metrics, no saturation or missing scores."
