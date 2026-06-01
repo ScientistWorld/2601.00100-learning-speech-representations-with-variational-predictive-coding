@@ -3,6 +3,7 @@
 ## What Works
 
 - Paper analysis, briefing files, scoring reference, method implementation, evaluation script, and container setup are in place.
+- Continuation audit confirmed the implementation is a real scaled version of the paper's variational predictive-coding computation rather than a surrogate: hard HuBERT targets, soft-min VPC assignments, marginal/Gumbel objectives, joint codebook updates, and artifact-based evaluation are present.
 - `python validate.py` passes before the first job submission.
 - LibriSpeech `dev-clean` was downloaded into `data/downloads/` for the scaled reproduction.
 - The HuBERT Obj and Masked-VPC Gumbel implementations run end to end on GPU and produce method artifacts plus `scoring/scores.json`.
@@ -26,6 +27,7 @@
 ## Remaining
 
 - A new `core_claim_plus` job is prepared to rerun the core k-means++ comparison and append a random-codebook-initialization VPC comparison, matching an additional optimization axis from Table 6.
+- The continuation audit found that this extension had not yet produced a completed job artifact in `jobs/`, so it is being resubmitted.
 - Higher milestones beyond that would require more seeds, more LibriSpeech subsets, or downstream SUPERB-style fine-tuning/evaluation.
 
 ## Issues
