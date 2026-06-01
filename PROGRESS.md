@@ -5,6 +5,8 @@
 - Paper analysis, briefing files, scoring reference, method implementation, evaluation script, and container setup are in place.
 - Continuation audit confirmed the implementation is a real scaled version of the paper's variational predictive-coding computation rather than a surrogate: hard HuBERT targets, soft-min VPC assignments, marginal/Gumbel objectives, joint codebook updates, and artifact-based evaluation are present.
 - Second continuation audit on 2026-06-01 confirmed the same: method code implements the paper's computation, `eval/` remains independent from `method/`, `scripts/evaluate.sh` works from existing artifacts, and `python validate.py --compare` passes.
+- The default evaluator now writes the full metric set required by the scoring target: mean negative ELBO, terminal negative ELBO, ELBO reduction, epochs, and HuBERT-relative improvement when available.
+- `scripts/reproduce.sh` now regenerates both required experiment artifacts from scratch: the k-means++ core comparison and the random-codebook initialization setting.
 - `python validate.py` passes before the first job submission.
 - LibriSpeech `dev-clean` was downloaded into `data/downloads/` for the scaled reproduction.
 - The HuBERT Obj and Masked-VPC Gumbel implementations run end to end on GPU and produce method artifacts plus `scoring/scores.json`.
@@ -45,6 +47,10 @@
   - Masked-VPC Gumbel negative ELBO: 13.2002
   - Masked-VPC Marginal negative ELBO: 13.1833
   - The setting remains useful execution coverage, but it still does not reproduce the paper's Gumbel-over-marginal ordering at this scale.
+- Refreshed standalone scoring on 2026-06-01:
+  - Core comparison mean negative ELBO: HuBERT Obj 9.5993, Masked-VPC Gumbel 9.5770, Masked-VPC Marginal 9.5576.
+  - Core comparison terminal negative ELBO: HuBERT Obj 9.4742, Masked-VPC Gumbel 9.4024, Masked-VPC Marginal 9.3945.
+  - The refreshed values continue to support `core_claim_plus` while exposing the trajectory/resource metrics required by the gym.
 
 ## Remaining
 
@@ -57,6 +63,7 @@
 - The successful 8-epoch run was close but noisy: Masked-VPC reached a lower negative ELBO than HuBERT at epoch 7 but not at the final epoch. Deterministic evaluation masks and a longer run resolved this for the core comparison.
 - The random-initialization scaled result is much worse in absolute negative ELBO than the k-means++ setting and does not match the paper's Gumbel/marginal ordering; this likely reflects the small model/data/epoch budget and should not be counted as a secondary-claim reproduction.
 - Continuation packaging audit found stale script comments and non-executable shell entry points; these were fixed. The local `README.md` worktree path is a host-level `/dev/null` mountpoint that cannot be unmounted without superuser privileges, but `git show HEAD:README.md` contains a normal Markdown README and fresh clones will materialize that tracked blob.
+- A later audit found that the standard reproduction script did not regenerate the random-init target. `scripts/reproduce.sh` now runs both target experiments; `scripts/run.sh` remains a lightweight verification entrypoint for this turn's CPU submission.
 
 ## Deviations from Paper
 

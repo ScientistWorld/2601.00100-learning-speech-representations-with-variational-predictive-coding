@@ -1,33 +1,47 @@
 {
   "experiments": {
     "pretraining_objective_scaled_librispeech": {
+      "_source_run_dir": "checkpoints/vpc_reproduction",
+      "_aggregation": "mean, terminal, and first-to-last negative_elbo over all recorded evaluation epochs",
       "results": {
         "hubert_obj": {
-          "negative_elbo": 9.474153101444244,
-          "epochs": 60,
+          "negative_elbo": 9.599277591705322,
+          "terminal_negative_elbo": 9.474153101444244,
+          "elbo_reduction": 0.3972805142402649,
+          "epochs": 60.0,
           "elbo_improvement_vs_hubert": 0.0
         },
         "masked_vpc_gumbel": {
-          "negative_elbo": 9.402425825595856,
-          "epochs": 60,
-          "elbo_improvement_vs_hubert": 0.07172727584838867
+          "negative_elbo": 9.576956014831861,
+          "terminal_negative_elbo": 9.402425825595856,
+          "elbo_reduction": 0.5324451327323914,
+          "epochs": 60.0,
+          "elbo_improvement_vs_hubert": 0.022321576873460813
         },
         "masked_vpc_marginal": {
-          "negative_elbo": 9.394467234611511,
-          "epochs": 60,
-          "elbo_improvement_vs_hubert": 0.07968586683273315
+          "negative_elbo": 9.557637135187784,
+          "terminal_negative_elbo": 9.394467234611511,
+          "elbo_reduction": 0.4796077013015747,
+          "epochs": 60.0,
+          "elbo_improvement_vs_hubert": 0.04164045651753767
         }
       }
     },
     "pretraining_objective_random_init_scaled_librispeech": {
+      "_source_run_dir": "checkpoints/vpc_random",
+      "_aggregation": "mean, terminal, and first-to-last negative_elbo over all recorded evaluation epochs",
       "results": {
         "masked_vpc_gumbel": {
-          "negative_elbo": 13.2002112865448,
-          "epochs": 60
+          "negative_elbo": 13.791574289401373,
+          "terminal_negative_elbo": 13.2002112865448,
+          "elbo_reduction": 1.433306097984314,
+          "epochs": 60.0
         },
         "masked_vpc_marginal": {
-          "negative_elbo": 13.183270812034607,
-          "epochs": 60
+          "negative_elbo": 13.772501772642135,
+          "terminal_negative_elbo": 13.183270812034607,
+          "elbo_reduction": 1.5032576322555542,
+          "epochs": 60.0
         }
       }
     }

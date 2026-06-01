@@ -18,7 +18,7 @@ python -m method.train \
   --variants ${VARIANTS:-hubert_obj masked_vpc_gumbel masked_vpc_marginal} \
   --max-utts "${MAX_UTTS:-96}" \
   --max-frames "${MAX_FRAMES:-500}" \
-  --epochs "${EPOCHS:-40}" \
+  --epochs "${EPOCHS:-60}" \
   --batch-size "${BATCH_SIZE:-8}" \
   --d-model "${D_MODEL:-128}" \
   --layers "${LAYERS:-2}" \

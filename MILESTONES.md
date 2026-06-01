@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-01 22:18] - core_claim_plus
+- Tightened the default artifact-based evaluator so `scores.json` now reports the full target metric set: mean negative ELBO, terminal negative ELBO, ELBO reduction, epochs, and improvement versus HuBERT when present.
+- Refreshed `scores.json`, `scores_train.json`, and `scores_test.json` from existing method artifacts; `python validate.py --compare` passes.
+- Fixed `scripts/reproduce.sh` so a fresh end-to-end reproduction creates both required experiment artifacts, including the random-codebook setting.
+- Updated `scripts/run.sh` to run the standalone evaluator plus the train/test evaluators in a CPU smoke job.
+
 ### [2026-06-01 22:01] - core_claim_plus
 - Extended 60-epoch confirmation job `784a96fe-afa` completed successfully.
 - On the scaled LibriSpeech core comparison, HuBERT Obj reached negative ELBO 9.4742, Masked-VPC Gumbel reached 9.4024, and Masked-VPC Marginal reached 9.3945.
