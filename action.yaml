@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core claim supported: Masked-VPC variants lower scaled LibriSpeech negative ELBO versus HuBERT under matched 60-epoch budget; split eval complete with 23 train metrics and 23 test metrics, no saturation or missing scores."
+notes: "Packaged scripts now use repo-relative paths; LibriSpeech download URL and data paths were validated."

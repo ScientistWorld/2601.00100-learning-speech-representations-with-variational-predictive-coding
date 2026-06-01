@@ -8,7 +8,7 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 python -m method.train \
   --data-root data/downloads \
