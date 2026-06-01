@@ -1,3 +1,22 @@
+# Overview
+
+- **Paper ID:** 2601.00100
+- **Title:** Learning Speech Representations with Variational Predictive Coding
+- **Domain:** Self-supervised speech representation learning
+- **TL;DR:** The paper recasts HuBERT as variational predictive coding and shows that soft code assignments with joint optimization improve speech pretraining and downstream results.
+
+## Short Summary
+
+HuBERT-style masked unit prediction is treated as a special case of a variational predictive coding bound with discrete latent frame codes. This view exposes both the cross-entropy prediction term and the reconstruction/codebook term, making it possible to optimize the codebook jointly rather than only offline. The paper evaluates several variants and finds that Masked-VPC improves the pretraining objective and downstream speech tasks.
+
+## Key Results
+
+- Table 6 reports lower negative ELBO for Gumbel Masked-VPC than HuBERT Obj in the authors' setup.
+- Table 2 reports better phone classification, speaker verification, and f0 tracking for Masked-VPC than HuBERT Obj.
+- The workspace targets the core objective-comparison claim on a scaled LibriSpeech setup.
+
+---
+
 # Problem Definition
 
 What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
@@ -6,21 +25,96 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can self-supervised speech pretraining learn frame-level representations that transfer well to downstream speech tasks while improving the pretraining objective itself? The benchmark asks whether a system can learn from unlabeled speech by predicting withheld acoustic content and produce representations whose training objective and downstream behavior improve over a HuBERT-style reference.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Better unlabeled speech pretraining reduces dependence on labeled speech corpora and improves compact representations for ASR, phone recognition, speaker tasks, and pitch-related tasks.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution lowers the self-supervised predictive objective on held-out masked frames and, at larger scale, transfers that improvement to downstream speech evaluations without relying on labels during pretraining.
+
+---
+
+# Paper's Method
+
+How the paper approaches the problem, i.e. the paper's core contributions.
+
+## Key Contribution
+
+The paper formulates HuBERT as a variational predictive coding objective and uses that view to modify the objective's parameterization and optimization.
+
+## Approach
+
+Speech is represented as 40-dimensional log-Mel frames concatenated in pairs. A random mask partitions the sequence into observed and withheld frames. The model predicts a discrete latent code for each withheld frame from the observed context. HuBERT is recovered by using a hard point-mass assignment from an offline k-means codebook, a Gaussian reconstruction term, and a softmax predictor over code IDs.
+
+The proposed Masked-VPC variant replaces the point mass with a soft-min distribution over codewords and jointly optimizes the codebook and encoder. The expectation over latent codes is computed either by exact marginalization or by a Gumbel-softmax sample; this workspace implements the Gumbel variant for the core claim.
+
+## Main Claims
+
+Primary claim: soft variational predictive coding with joint codebook optimization improves the pretraining objective over the HuBERT hard-assignment objective.
+
+Secondary claims: the improvement transfers to downstream probing and ASR tasks; future prediction and NCE variants fit into the same framework; second-iteration training also benefits from the proposed formulation.
+
+---
+
+# Evaluation
+
+How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+
+## Metrics
+
+The core gym metric is the variational pretraining objective, reported as negative ELBO on masked frames. Lower is better. The score also reports improvement versus the HuBERT-style hard-assignment reference, where higher is better, and the number of pretraining epochs as a resource constraint.
+
+The full paper additionally evaluates frozen representations with phone error rate, speaker verification equal error rate, f0 RMSE, ASR character error rate, and ASR word error rate. Those are recorded as reference context but are not required for the scaled core experiment in this workspace.
+
+## Baselines and Targets
+
+The primary baseline is a HuBERT-style objective with an offline k-means codebook and hard cluster targets. The proposed target is a system that improves the same predictive objective while keeping model scale, data split, and epoch count fixed.
+
+## Evaluation Protocol
+
+Run `scripts/reproduce.sh` to train the compared systems on the scaled LibriSpeech `dev-clean` setup, then `scripts/evaluate.sh` to read the method artifacts and write `scoring/scores.json`. Evaluation code must only read artifacts under `checkpoints/`; it must not import the training implementation.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 21:26] - none
+- Read the paper and identified the core reproducible claim: Masked-VPC with soft latent assignments and joint codebook optimization should improve the masked predictive negative ELBO over a HuBERT-style hard offline codebook.
+- Implemented a scaled LibriSpeech reproduction pipeline and prepared the first GPU job; no method run has completed yet.
+
+### [2026-06-01 21:39] - none
+- First GPU job reached the training entry point but failed during FLAC loading because torchaudio required TorchCodec.
+- Patched the data loader to decode audio with `soundfile` and prepared a retry.
+
+### [2026-06-01 21:44] - method_runs
+- The scaled pipeline completed end to end and wrote `scoring/scores.json`.
+- HuBERT Obj and Masked-VPC Gumbel both trained and evaluated on LibriSpeech `dev-clean`.
+- The run did not yet support the core claim because Masked-VPC Gumbel's final negative ELBO was slightly worse than HuBERT Obj, so the next job uses deterministic evaluation masks, more epochs, and includes the marginal variant.
+
+### [2026-06-01 21:55] - core_claim
+- The 40-epoch deterministic-evaluation run completed successfully for HuBERT Obj, Masked-VPC Gumbel, and Masked-VPC Marginal.
+- HuBERT Obj reached negative ELBO 9.5444; Masked-VPC Gumbel reached 9.5018 and Masked-VPC Marginal reached 9.5106.
+- Both proposed VPC variants improved the primary metric under matched scaled LibriSpeech settings, supporting the paper's core claim.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

@@ -34,4 +34,4 @@
 - Both proposed VPC variants improved the primary metric under matched scaled LibriSpeech settings, supporting the paper's core claim.
 
 ## Stop Justification
-- Stopping at `core_claim`: the reusable environment is packaged, validated, and contains a reproduced core objective comparison. Larger downstream SUPERB-style experiments remain out of scope for the current compute budget.
+- Completed at milestone `core_claim`.
