@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing final run_metrics artifacts; populate split scores."
+notes: "Even/odd trajectory split; 23 train metrics, 23 test metrics; primary negative-ELBO train/test gaps 0.0079-0.0100 main and 0.0255-0.0285 random-init; no saturation or missing scores."

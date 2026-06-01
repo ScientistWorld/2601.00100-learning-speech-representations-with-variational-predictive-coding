@@ -24,3 +24,11 @@
 - If a future method emits only `final_negative_elbo`, the evaluators fall back to a single value and `elbo_reduction` becomes `0.0`; this is intentional but less diagnostic than full history.
 - The no-argument scripts assume the two default artifact directories `checkpoints/vpc_reproduction` and `checkpoints/vpc_random`; agents using different paths can still pass explicit arguments.
 - The paper markdown path supplied to this iteration was not present on disk, so this pass used the repository's existing scoring docs and artifacts for metric-design context.
+
+## Real-Run Evaluation Pass
+- Submitted CPU job `f4632134-54d`; it ran `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` against the existing final `run_metrics.json` artifacts and exited successfully.
+- Generated `scoring/scores_train.json` and `scoring/scores_test.json` with both reference experiments and matching method identifiers.
+- The split produced 23 numeric metric values per slice: 15 for `pretraining_objective_scaled_librispeech` and 8 for `pretraining_objective_random_init_scaled_librispeech`.
+- Primary train/test negative-ELBO gaps were small and nonzero: `0.0079` to `0.0100` on the scaled objective experiment and `0.0255` to `0.0285` on the random-initialization experiment.
+- No metric is shaped as paper-agreement, no primary metric is saturated, and train/test outputs are not byte-identical.
+- The reproduced proposed variants retain a usable gym signal: they improve over `hubert_obj` on the main experiment and differ from each other on both train and test.
