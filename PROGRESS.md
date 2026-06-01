@@ -34,6 +34,7 @@
   - Masked-VPC Marginal negative ELBO: 13.7546
   - Both methods train and reduce the VPC objective from a harder initialization. This setting did not reproduce the paper's Gumbel-over-marginal ordering at the scaled size, so it is evidence of additional execution coverage rather than a secondary claim match.
 - The additional successful core comparison reaches `core_claim_plus`.
+- Next submitted job increases the default scaled budget to 60 epochs on 160 LibriSpeech `dev-clean` utterances for both the k-means++ core comparison and the random-codebook setting. The goal is to replace the current scored artifacts with a less noisy confirmation run while preserving the same method and evaluation procedure.
 
 ## Remaining
 
