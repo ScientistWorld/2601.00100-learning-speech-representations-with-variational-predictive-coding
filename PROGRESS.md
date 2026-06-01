@@ -35,11 +35,20 @@
   - Masked-VPC Marginal negative ELBO: 13.7546
   - Both methods train and reduce the VPC objective from a harder initialization. This setting did not reproduce the paper's Gumbel-over-marginal ordering at the scaled size, so it is evidence of additional execution coverage rather than a secondary claim match.
 - The additional successful core comparison reaches `core_claim_plus`.
-- Next submitted job increases the default scaled budget to 60 epochs on 160 LibriSpeech `dev-clean` utterances for both the k-means++ core comparison and the random-codebook setting. The goal is to replace the current scored artifacts with a less noisy confirmation run while preserving the same method and evaluation procedure.
+- Extended confirmation job `784a96fe-afa`, 60 epochs on 160 LibriSpeech `dev-clean` utterances:
+  - HuBERT Obj negative ELBO: 9.4742
+  - Masked-VPC Gumbel negative ELBO: 9.4024
+  - Masked-VPC Gumbel improvement vs HuBERT: 0.0717
+  - Masked-VPC Marginal negative ELBO: 9.3945
+  - Masked-VPC Marginal improvement vs HuBERT: 0.0797
+- Extended random-codebook-initialization setting from the same job:
+  - Masked-VPC Gumbel negative ELBO: 13.2002
+  - Masked-VPC Marginal negative ELBO: 13.1833
+  - The setting remains useful execution coverage, but it still does not reproduce the paper's Gumbel-over-marginal ordering at this scale.
 
 ## Remaining
 
-- Higher milestones beyond `core_claim_plus` would require implementing and evaluating downstream probing/ASR, Future-VPC versus Masked-VPC, Masked-NCE, or second-iteration training.
+- Higher milestones beyond `core_claim_plus` would require implementing and evaluating new paper claims: downstream probing/ASR, Future-VPC versus Masked-VPC, Masked-NCE, or second-iteration training.
 
 ## Issues
 
