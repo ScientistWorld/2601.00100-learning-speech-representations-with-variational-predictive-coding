@@ -7,15 +7,28 @@
       "metrics": {
         "negative_elbo": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Mean held-slice negative ELBO from method-produced evaluation history; lower values indicate a better predictive pretraining objective."
+        },
+        "terminal_negative_elbo": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Last held-slice negative ELBO value, which catches methods that only improve early or selectively visible evaluation points."
+        },
+        "elbo_reduction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Held-slice reduction in negative ELBO over the run, rewarding genuine optimization progress rather than isolated low points."
         },
         "elbo_improvement_vs_hubert": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Held-slice objective improvement over the HuBERT-style reference run in the same artifact."
         },
         "epochs": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of recorded training epochs, retained as a resource-budget constraint."
         }
       },
       "results": {
@@ -46,11 +59,23 @@
       "metrics": {
         "negative_elbo": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Mean held-slice negative ELBO under random codebook initialization; lower values indicate better objective optimization."
+        },
+        "terminal_negative_elbo": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Last held-slice negative ELBO under random initialization, checking that gains persist through the end of training."
+        },
+        "elbo_reduction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Held-slice reduction in negative ELBO under random initialization, measuring optimization progress across the trajectory."
         },
         "epochs": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of recorded training epochs, retained as a resource-budget constraint."
         }
       },
       "results": {

@@ -22,6 +22,22 @@ if [ "$#" -eq 0 ] && [ -f scoring/scores_train.json ]; then
   exit 0
 fi
 
+if [ "$#" -eq 0 ]; then
+  python -m eval.test.evaluate \
+    --run-dir checkpoints/vpc_reproduction \
+    --experiment-name pretraining_objective_scaled_librispeech \
+    --train-scores scoring/scores_train.json \
+    --output scoring/scores_test.json
+
+  python -m eval.test.evaluate \
+    --run-dir checkpoints/vpc_random \
+    --experiment-name pretraining_objective_random_init_scaled_librispeech \
+    --train-scores scoring/scores_train.json \
+    --output scoring/scores_test.json \
+    --append
+  exit 0
+fi
+
 RUN_DIR="${1:-checkpoints/vpc_reproduction}"
 EXPERIMENT_NAME="${2:-pretraining_objective_scaled_librispeech}"
 

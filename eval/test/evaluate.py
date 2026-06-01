@@ -21,12 +21,13 @@ def test_slice(history: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sliced or history
 
 
-def sliced_negative_elbo(variant: dict[str, Any]) -> float:
+def sliced_elbo_values(variant: dict[str, Any]) -> list[float]:
     history = variant.get("history", [])
     sliced = test_slice(history)
-    values = [float(point["negative_elbo"]) for point in sliced if "negative_elbo" in point]
-    if values:
-        return fmean(values)
+    return [float(point["negative_elbo"]) for point in sliced if "negative_elbo" in point]
+
+
+def final_negative_elbo(variant: dict[str, Any]) -> float:
     if "final_negative_elbo" in variant:
         return float(variant["final_negative_elbo"])
     raise KeyError(f"Variant {variant.get('variant', '<unknown>')} has no negative_elbo values")
@@ -58,8 +59,19 @@ def score_variants(metrics: dict[str, Any], methods: list[str] | None) -> dict[s
     for name in method_names:
         variant = variants[name]
         history = variant.get("history", [])
+        values = sliced_elbo_values(variant)
+        if values:
+            negative_elbo = fmean(values)
+            terminal_negative_elbo = values[-1]
+            elbo_reduction = values[0] - values[-1]
+        else:
+            negative_elbo = final_negative_elbo(variant)
+            terminal_negative_elbo = negative_elbo
+            elbo_reduction = 0.0
         results[name] = {
-            "negative_elbo": sliced_negative_elbo(variant),
+            "negative_elbo": negative_elbo,
+            "terminal_negative_elbo": terminal_negative_elbo,
+            "elbo_reduction": elbo_reduction,
             "epochs": float(len(history)),
         }
 
@@ -87,7 +99,7 @@ def write_scores(
     scores["experiments"][experiment_name] = {
         "_slice": "test",
         "_source_run_dir": str(run_dir),
-        "_aggregation": "mean negative_elbo over odd-indexed evaluation epochs",
+        "_aggregation": "mean, terminal, and first-to-last negative_elbo metrics over odd-indexed evaluation epochs",
         "results": results,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
