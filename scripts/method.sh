@@ -15,10 +15,10 @@ python -m method.train \
   --split dev-clean \
   --manifest data/manifests/dev-clean.jsonl \
   --output-dir checkpoints/vpc_reproduction \
-  --variants hubert_obj masked_vpc_gumbel \
+  --variants hubert_obj masked_vpc_gumbel masked_vpc_marginal \
   --max-utts "${MAX_UTTS:-96}" \
   --max-frames "${MAX_FRAMES:-500}" \
-  --epochs "${EPOCHS:-8}" \
+  --epochs "${EPOCHS:-40}" \
   --batch-size "${BATCH_SIZE:-8}" \
   --d-model "${D_MODEL:-128}" \
   --layers "${LAYERS:-2}" \

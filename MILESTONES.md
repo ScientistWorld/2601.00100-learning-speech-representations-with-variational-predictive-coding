@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -22,6 +22,11 @@
 ### [2026-06-01 21:39] - none
 - First GPU job reached the training entry point but failed during FLAC loading because torchaudio required TorchCodec.
 - Patched the data loader to decode audio with `soundfile` and prepared a retry.
+
+### [2026-06-01 21:44] - method_runs
+- The scaled pipeline completed end to end and wrote `scoring/scores.json`.
+- HuBERT Obj and Masked-VPC Gumbel both trained and evaluated on LibriSpeech `dev-clean`.
+- The run did not yet support the core claim because Masked-VPC Gumbel's final negative ELBO was slightly worse than HuBERT Obj, so the next job uses deterministic evaluation masks, more epochs, and includes the marginal variant.
 
 ## Stop Justification
 - Not stopped.

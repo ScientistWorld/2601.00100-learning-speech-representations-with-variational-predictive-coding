@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry after replacing torchaudio.load with soundfile FLAC decoding; train HuBERT Obj and Masked-VPC Gumbel, then evaluate negative ELBO."
+milestone: method_runs
+notes: "Longer scaled run with deterministic eval masks and both Masked-VPC Gumbel and marginal variants to test whether VPC improves negative ELBO over HuBERT Obj."

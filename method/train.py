@@ -148,10 +148,19 @@ def run_variant(args: argparse.Namespace, variant: str, dataset: Dataset, device
 def evaluate_pretrain_loss(model: VPCEncoder, codebook: torch.Tensor, loader: DataLoader, args: argparse.Namespace, device: torch.device) -> float:
     model.eval()
     values = []
+    generator = torch.Generator(device=device)
+    generator.manual_seed(args.eval_seed)
     for features, valid in loader:
         features = features.to(device)
         valid = valid.to(device)
-        mask = masked_spans(features.shape[0], features.shape[1], args.mask_prob, args.mask_span, device) & valid
+        mask = masked_spans(
+            features.shape[0],
+            features.shape[1],
+            args.mask_prob,
+            args.mask_span,
+            device,
+            generator=generator,
+        ) & valid
         logits = model(features, mask)
         values.append(negative_elbo(logits, features, codebook, mask, tau=args.tau))
         if len(values) >= args.eval_batches:
@@ -184,6 +193,7 @@ def main() -> None:
     parser.add_argument("--tau", type=float, default=1.0)
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--eval-batches", type=int, default=8)
+    parser.add_argument("--eval-seed", type=int, default=177)
     parser.add_argument("--seed", type=int, default=13)
     args = parser.parse_args()
 

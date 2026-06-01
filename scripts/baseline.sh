@@ -25,7 +25,7 @@ python -m method.train \
   --variants hubert_obj \
   --max-utts "${MAX_UTTS:-96}" \
   --max-frames "${MAX_FRAMES:-500}" \
-  --epochs "${EPOCHS:-8}" \
+  --epochs "${EPOCHS:-40}" \
   --batch-size "${BATCH_SIZE:-8}" \
   --d-model "${D_MODEL:-128}" \
   --layers "${LAYERS:-2}" \

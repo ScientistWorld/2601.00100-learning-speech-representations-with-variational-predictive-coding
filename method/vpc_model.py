@@ -58,8 +58,15 @@ class VPCEncoder(nn.Module):
         return self.output(hidden)
 
 
-def masked_spans(batch: int, length: int, start_prob: float, span: int, device: torch.device) -> torch.Tensor:
-    starts = torch.rand(batch, length, device=device) < start_prob
+def masked_spans(
+    batch: int,
+    length: int,
+    start_prob: float,
+    span: int,
+    device: torch.device,
+    generator: torch.Generator | None = None,
+) -> torch.Tensor:
+    starts = torch.rand(batch, length, device=device, generator=generator) < start_prob
     mask = torch.zeros_like(starts)
     for offset in range(span):
         if offset == 0:
@@ -69,7 +76,7 @@ def masked_spans(batch: int, length: int, start_prob: float, span: int, device: 
     # Every sequence needs at least one target frame for a stable loss.
     empty = ~mask.any(dim=1)
     if empty.any():
-        idx = torch.randint(0, length, (int(empty.sum()),), device=device)
+        idx = torch.randint(0, length, (int(empty.sum()),), device=device, generator=generator)
         mask[empty, idx] = True
     return mask
 
