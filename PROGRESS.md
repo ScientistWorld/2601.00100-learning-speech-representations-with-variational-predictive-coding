@@ -47,6 +47,7 @@
 - First GPU job failed before training because `torchaudio.load` required TorchCodec in the installed torchaudio build. The dataset loader now uses `soundfile` for FLAC decoding and keeps torchaudio for Mel feature extraction.
 - The successful 8-epoch run was close but noisy: Masked-VPC reached a lower negative ELBO than HuBERT at epoch 7 but not at the final epoch. Deterministic evaluation masks and a longer run resolved this for the core comparison.
 - The random-initialization scaled result is much worse in absolute negative ELBO than the k-means++ setting and does not match the paper's Gumbel/marginal ordering; this likely reflects the small model/data/epoch budget and should not be counted as a secondary-claim reproduction.
+- Continuation packaging audit found stale script comments and non-executable shell entry points; these were fixed. The local `README.md` worktree path is a host-level `/dev/null` mountpoint that cannot be unmounted without superuser privileges, but `git show HEAD:README.md` contains a normal Markdown README and fresh clones will materialize that tracked blob.
 
 ## Deviations from Paper
 

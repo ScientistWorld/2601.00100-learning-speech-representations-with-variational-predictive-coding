@@ -20,7 +20,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Code
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
-- [x] Baseline implementation in `baseline/` (if applicable)
+- [x] Baseline/reference implementation (`hubert_obj` variant, callable via `scripts/baseline.sh`)
 
 ## Scripts
 - [x] `scripts/evaluate.sh`

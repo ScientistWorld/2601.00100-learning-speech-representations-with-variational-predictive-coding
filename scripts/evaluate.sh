@@ -15,8 +15,9 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   bash scripts/evaluate.sh
+#   bash scripts/evaluate.sh checkpoints/vpc_reproduction pretraining_objective_scaled_librispeech
+#   APPEND_SCORES=1 bash scripts/evaluate.sh checkpoints/vpc_random pretraining_objective_random_init_scaled_librispeech
 #
 # Called from run.sh after training, or independently.
 
