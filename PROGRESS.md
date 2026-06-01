@@ -4,6 +4,7 @@
 
 - Paper analysis, briefing files, scoring reference, method implementation, evaluation script, and container setup are in place.
 - Continuation audit confirmed the implementation is a real scaled version of the paper's variational predictive-coding computation rather than a surrogate: hard HuBERT targets, soft-min VPC assignments, marginal/Gumbel objectives, joint codebook updates, and artifact-based evaluation are present.
+- Second continuation audit on 2026-06-01 confirmed the same: method code implements the paper's computation, `eval/` remains independent from `method/`, `scripts/evaluate.sh` works from existing artifacts, and `python validate.py --compare` passes.
 - `python validate.py` passes before the first job submission.
 - LibriSpeech `dev-clean` was downloaded into `data/downloads/` for the scaled reproduction.
 - The HuBERT Obj and Masked-VPC Gumbel implementations run end to end on GPU and produce method artifacts plus `scoring/scores.json`.
