@@ -1,1 +1,1 @@
-"""Evaluation entry points for the VPC reproduction."""
+"""Evaluation entry points for the speech pretraining benchmark."""

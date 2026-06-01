@@ -1,1 +1,1 @@
-"""Problem data utilities for the VPC reproduction."""
+"""Problem data utilities for the speech pretraining benchmark."""

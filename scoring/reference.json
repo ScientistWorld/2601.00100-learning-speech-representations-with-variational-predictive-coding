@@ -20,10 +20,10 @@
           "coefficient": 0.3,
           "description": "Held-slice reduction in negative ELBO over the run, rewarding genuine optimization progress rather than isolated low points."
         },
-        "elbo_improvement_vs_hubert": {
+        "elbo_improvement_vs_reference": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Held-slice objective improvement over the HuBERT-style reference run in the same artifact."
+          "description": "Held-slice objective improvement over the matched reference run in the same artifact."
         },
         "epochs": {
           "higher_is_better": false,
@@ -35,32 +35,32 @@
         "hubert_obj": {
           "type": "baseline",
           "negative_elbo": 7.79,
-          "elbo_improvement_vs_hubert": 0.0,
+          "elbo_improvement_vs_reference": 0.0,
           "epochs": 150
         },
         "masked_vpc_gumbel": {
           "type": "proposed",
           "negative_elbo": 7.48,
-          "elbo_improvement_vs_hubert": 0.31,
+          "elbo_improvement_vs_reference": 0.31,
           "epochs": 150
         },
         "masked_vpc_marginal": {
           "type": "proposed",
           "negative_elbo": 7.50,
-          "elbo_improvement_vs_hubert": 0.29,
+          "elbo_improvement_vs_reference": 0.29,
           "epochs": 150
         }
       }
     },
     "pretraining_objective_random_init_scaled_librispeech": {
-      "description": "Optimization comparison under random codebook initialization from the paper's Table 6, adapted to the scaled LibriSpeech gym setting.",
+      "description": "Optimization comparison under random latent-inventory initialization from the paper's Table 6, adapted to the scaled LibriSpeech gym setting.",
       "weight": 0.3,
       "primary_metric": "negative_elbo",
       "metrics": {
         "negative_elbo": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Mean held-slice negative ELBO under random codebook initialization; lower values indicate better objective optimization."
+          "description": "Mean held-slice negative ELBO under random latent-inventory initialization; lower values indicate better objective optimization."
         },
         "terminal_negative_elbo": {
           "higher_is_better": false,

@@ -9,21 +9,21 @@
           "terminal_negative_elbo": 9.474153101444244,
           "elbo_reduction": 0.3972805142402649,
           "epochs": 60.0,
-          "elbo_improvement_vs_hubert": 0.0
+          "elbo_improvement_vs_reference": 0.0
         },
         "masked_vpc_gumbel": {
           "negative_elbo": 9.576956014831861,
           "terminal_negative_elbo": 9.402425825595856,
           "elbo_reduction": 0.5324451327323914,
           "epochs": 60.0,
-          "elbo_improvement_vs_hubert": 0.022321576873460813
+          "elbo_improvement_vs_reference": 0.022321576873460813
         },
         "masked_vpc_marginal": {
           "negative_elbo": 9.557637135187784,
           "terminal_negative_elbo": 9.394467234611511,
           "elbo_reduction": 0.4796077013015747,
           "epochs": 60.0,
-          "elbo_improvement_vs_hubert": 0.04164045651753767
+          "elbo_improvement_vs_reference": 0.04164045651753767
         }
       }
     },

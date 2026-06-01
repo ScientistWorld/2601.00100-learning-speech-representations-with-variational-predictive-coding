@@ -59,7 +59,7 @@ def score_variants(metrics: dict[str, Any]) -> dict[str, dict[str, float]]:
     if "hubert_obj" in results:
         hubert_elbo = results["hubert_obj"]["negative_elbo"]
         for name, values in results.items():
-            values["elbo_improvement_vs_hubert"] = hubert_elbo - values["negative_elbo"]
+            values["elbo_improvement_vs_reference"] = hubert_elbo - values["negative_elbo"]
 
     return results
 
