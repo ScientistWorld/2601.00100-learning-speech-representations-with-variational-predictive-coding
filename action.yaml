@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Run an extended 60-epoch scaled LibriSpeech Masked-VPC confirmation job on 160 utterances, including k-means++ core comparison and random-codebook coverage."
+notes: "Completed at core_claim_plus. The 60-epoch scaled LibriSpeech run strengthens the core Masked-VPC objective result; higher milestones would require new downstream/Future-VPC/Masked-NCE experiments."

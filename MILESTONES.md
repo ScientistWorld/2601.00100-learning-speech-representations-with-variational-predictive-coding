@@ -20,4 +20,4 @@
 - Added an extended confirmation job using the same protocol with a larger epoch and utterance budget.
 
 ## Stop Justification
-- Completed at `core_claim_plus`. Higher milestones would require adding new paper claims such as downstream probing/ASR, Future-VPC, Masked-NCE, or second-iteration training rather than re-running the same core objective comparison.
+- Completed at milestone `core_claim_plus`.
