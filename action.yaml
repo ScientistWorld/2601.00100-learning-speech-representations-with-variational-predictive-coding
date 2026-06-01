@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Continuation verification passed: the scaled VPC reproduction remains at core_claim_plus, scores were regenerated, and validation/compile/shell/download checks passed."
+notes: "Final verification passed: core_claim_plus is justified, scoring/docs/eval separation are ready for gym use, and validation/syntax/download checks passed."

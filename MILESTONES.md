@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 22:29] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Confirmed artifact-based evaluation, method-agnostic problem documentation, clean data/eval separation, verified download URL, shell syntax, Python compilation, and `python validate.py --compare`.
+- Added scoring notes clarifying that `reference.json` stores paper-reported full-scale context while `scores.json` stores scaled LibriSpeech gym results.
+
 ### [2026-06-01 22:27] - core_claim_plus
 - Continuation verification passed: the current implementation remains a faithful scaled version of the paper's VPC computation, with HuBERT hard-assignment reference, Masked-VPC soft-min objectives, Gumbel/marginal expectation handling, and joint codebook optimization.
 - Regenerated the artifact-based score files through `scripts/run.sh`; `python validate.py --compare`, Python compilation, shell syntax checks, and the LibriSpeech download URL check passed.

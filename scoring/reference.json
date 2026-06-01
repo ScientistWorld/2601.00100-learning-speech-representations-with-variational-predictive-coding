@@ -2,6 +2,7 @@
   "experiments": {
     "pretraining_objective_scaled_librispeech": {
       "description": "Pretraining objective comparison from the paper's Table 6 / Figure 2, adapted to the scaled LibriSpeech gym setting.",
+      "notes": "Reference values are the paper-reported full-scale objective numbers. Reproduced scores in scores.json are from the scaled LibriSpeech dev-clean gym and are expected to differ in absolute value while preserving the comparison protocol.",
       "weight": 0.7,
       "primary_metric": "negative_elbo",
       "metrics": {
@@ -54,6 +55,7 @@
     },
     "pretraining_objective_random_init_scaled_librispeech": {
       "description": "Optimization comparison under random latent-inventory initialization from the paper's Table 6, adapted to the scaled LibriSpeech gym setting.",
+      "notes": "Reference values are the paper-reported full-scale random-initialization objective numbers. Reproduced scores in scores.json are from the scaled LibriSpeech dev-clean gym and are used to test the same comparison under the resource-limited setup.",
       "weight": 0.3,
       "primary_metric": "negative_elbo",
       "metrics": {

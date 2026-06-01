@@ -2,20 +2,18 @@
 
 ## Initial Assessment
 
-The workspace started at claimed milestone `core_claim_plus`. The implementation and artifacts support that claim: the method artifacts contain a scaled run where the proposed variants improve the predictive pretraining objective over a matched reference, and a second random-initialization setting is present for additional coverage.
+The workspace started at claimed milestone `core_claim_plus`. The claim is justified: the current artifacts show the proposed scaled predictive-pretraining variants improving the objective over the matched reference run, and a second random-initialization setting is present for additional coverage.
 
 ## Issues Found
 
-- Minor: `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, and the high-level scoring guidance leaked method-specific terminology that should not appear in from-scratch-facing docs.
-- Minor: the scored improvement metric used a method-specific name even though it measures improvement over the matched reference run.
+- Minor: `reference.json` did not explicitly state that its paper-reported values are full-scale reference numbers while `scores.json` contains the scaled LibriSpeech `dev-clean` gym reproduction.
 - Limitation: the train/test split is an even/odd slice of logged evaluation epochs from existing artifacts, not an independently held-out corpus split. It is lightweight and discriminates methods, but it is a weak anti-gaming signal.
 
 ## Fixes Applied
 
-- Rewrote method-agnostic and high-level gym documents to describe the problem, constraints, and experiment goals without exposing architecture or algorithm details.
-- Renamed `elbo_improvement_vs_hubert` to `elbo_improvement_vs_reference` across scoring JSON files and evaluator code, then regenerated scores through `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh`.
-- Cleaned package docstrings and the remaining template language in `briefing/problem.md`.
+- Added notes to both `reference.json` experiments clarifying the distinction between paper-reported full-scale reference values and scaled gym scores.
 - Verified the LibriSpeech download URL with `curl -I -L`, checked shell syntax, compiled Python files, and ran `python validate.py --compare`.
+- Rechecked strict method-agnostic documentation and the evaluator/data separation; no method import or committed `shared/` path issues were found.
 
 ## Final Judgment
 
