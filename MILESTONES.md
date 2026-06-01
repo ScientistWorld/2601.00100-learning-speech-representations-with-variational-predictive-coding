@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 22:27] - core_claim_plus
+- Continuation verification passed: the current implementation remains a faithful scaled version of the paper's VPC computation, with HuBERT hard-assignment reference, Masked-VPC soft-min objectives, Gumbel/marginal expectation handling, and joint codebook optimization.
+- Regenerated the artifact-based score files through `scripts/run.sh`; `python validate.py --compare`, Python compilation, shell syntax checks, and the LibriSpeech download URL check passed.
+- Subagent analysis confirmed the remaining higher-milestone work would be downstream probing/ASR, Future-VPC, Masked-NCE, or second-iteration training, not fixes to the current core gym.
+
 ### [2026-06-01 22:22] - core_claim_plus
 - Final verification confirmed the claimed milestone remains justified: artifact-based scores show the proposed variants improve the scaled predictive objective over the matched reference, with an additional random-initialization setting present.
 - Cleaned method leakage from strict and high-level gym documentation, renamed the scored improvement metric to the method-neutral `elbo_improvement_vs_reference`, and regenerated the score files through the standalone evaluators.
