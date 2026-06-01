@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "First GPU smoke/full scaled run: train HuBERT Obj and Masked-VPC Gumbel on LibriSpeech dev-clean, evaluate negative ELBO, and compare scores."
+notes: "Retry after replacing torchaudio.load with soundfile FLAC decoding; train HuBERT Obj and Masked-VPC Gumbel, then evaluate negative ELBO."

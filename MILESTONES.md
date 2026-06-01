@@ -19,5 +19,9 @@
 - Read the paper and identified the core reproducible claim: Masked-VPC with soft latent assignments and joint codebook optimization should improve the masked predictive negative ELBO over a HuBERT-style hard offline codebook.
 - Implemented a scaled LibriSpeech reproduction pipeline and prepared the first GPU job; no method run has completed yet.
 
+### [2026-06-01 21:39] - none
+- First GPU job reached the training entry point but failed during FLAC loading because torchaudio required TorchCodec.
+- Patched the data loader to decode audio with `soundfile` and prepared a retry.
+
 ## Stop Justification
 - Not stopped.

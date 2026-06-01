@@ -6,6 +6,7 @@ import random
 from pathlib import Path
 
 import numpy as np
+import soundfile as sf
 import torch
 from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import DataLoader, Dataset, Subset
@@ -33,7 +34,8 @@ class SpeechFrames(Dataset):
         return len(self.items)
 
     def __getitem__(self, idx: int) -> torch.Tensor:
-        wav, sr = torchaudio.load(self.items[idx].path)
+        wav_np, sr = sf.read(self.items[idx].path, always_2d=True, dtype="float32")
+        wav = torch.from_numpy(wav_np).transpose(0, 1).contiguous()
         wav = wav.mean(dim=0, keepdim=True)
         if sr != 16000:
             wav = torchaudio.functional.resample(wav, sr, 16000)
