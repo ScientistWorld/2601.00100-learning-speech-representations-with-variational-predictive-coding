@@ -14,8 +14,8 @@ python -m method.train \
   --data-root data/downloads \
   --split dev-clean \
   --manifest data/manifests/dev-clean.jsonl \
-  --output-dir checkpoints/vpc_reproduction \
-  --variants hubert_obj masked_vpc_gumbel masked_vpc_marginal \
+  --output-dir "${OUTPUT_DIR:-checkpoints/vpc_reproduction}" \
+  --variants ${VARIANTS:-hubert_obj masked_vpc_gumbel masked_vpc_marginal} \
   --max-utts "${MAX_UTTS:-96}" \
   --max-frames "${MAX_FRAMES:-500}" \
   --epochs "${EPOCHS:-40}" \
@@ -25,9 +25,9 @@ python -m method.train \
   --heads "${HEADS:-4}" \
   --ff-dim "${FF_DIM:-512}" \
   --codebook-size "${CODEBOOK_SIZE:-50}" \
-  --codebook-init kmeans++ \
+  --codebook-init "${CODEBOOK_INIT:-kmeans++}" \
   --kmeans-frames "${KMEANS_FRAMES:-20000}" \
   --eval-batches "${EVAL_BATCHES:-8}" \
   --seed "${SEED:-13}"
 
-bash scripts/evaluate.sh checkpoints/vpc_reproduction
+bash scripts/evaluate.sh "${OUTPUT_DIR:-checkpoints/vpc_reproduction}" "${EXPERIMENT_NAME:-pretraining_objective_scaled_librispeech}"

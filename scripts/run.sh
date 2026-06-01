@@ -14,5 +14,20 @@ set -euo pipefail
 cd /home/user
 
 python validate.py
+
+EPOCHS="${EPOCHS:-30}" \
+MAX_UTTS="${MAX_UTTS:-128}" \
+MAX_FRAMES="${MAX_FRAMES:-500}" \
 bash scripts/reproduce.sh
+
+APPEND_SCORES=1 \
+EXPERIMENT_NAME=pretraining_objective_random_init_scaled_librispeech \
+CODEBOOK_INIT=random \
+VARIANTS="masked_vpc_gumbel masked_vpc_marginal" \
+OUTPUT_DIR=checkpoints/vpc_random \
+EPOCHS="${EPOCHS_RANDOM:-30}" \
+MAX_UTTS="${MAX_UTTS_RANDOM:-128}" \
+MAX_FRAMES="${MAX_FRAMES_RANDOM:-500}" \
+bash scripts/method.sh
+
 python validate.py --compare

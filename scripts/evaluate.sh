@@ -27,4 +27,15 @@ cd /home/user
 mkdir -p scoring
 
 RUN_DIR="${1:-checkpoints/vpc_reproduction}"
-python -m eval.pretraining_scores --run-dir "$RUN_DIR" --output scoring/scores.json
+EXPERIMENT_NAME="${2:-pretraining_objective_scaled_librispeech}"
+
+EXTRA_ARGS=()
+if [ "${APPEND_SCORES:-0}" = "1" ]; then
+  EXTRA_ARGS+=(--append)
+fi
+
+python -m eval.pretraining_scores \
+  --run-dir "$RUN_DIR" \
+  --experiment-name "$EXPERIMENT_NAME" \
+  --output scoring/scores.json \
+  "${EXTRA_ARGS[@]}"

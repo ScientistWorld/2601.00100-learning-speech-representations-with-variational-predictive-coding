@@ -25,14 +25,15 @@
 
 ## Remaining
 
-- Higher milestones would require expanding beyond the core objective comparison, for example more seeds, more LibriSpeech subsets, or downstream SUPERB-style fine-tuning/evaluation.
-- The current packaged gym is intended to support future agents optimizing the same pretraining-objective experiment first.
+- A new `core_claim_plus` job is prepared to rerun the core k-means++ comparison and append a random-codebook-initialization VPC comparison, matching an additional optimization axis from Table 6.
+- Higher milestones beyond that would require more seeds, more LibriSpeech subsets, or downstream SUPERB-style fine-tuning/evaluation.
 
 ## Issues
 
 - Local login-node Python does not have the required ML packages, so only syntax checks and validator checks were run locally. Actual training is deferred to the compute job.
 - First GPU job failed before training because `torchaudio.load` required TorchCodec in the installed torchaudio build. The dataset loader now uses `soundfile` for FLAC decoding and keeps torchaudio for Mel feature extraction.
 - The successful 8-epoch run was close but noisy: Masked-VPC reached a lower negative ELBO than HuBERT at epoch 7 but not at the final epoch. Deterministic evaluation masks and a longer run resolved this for the core comparison.
+- The next job intentionally uses 30 epochs and 128 utterances for each setting to add coverage while staying within the remaining GPU budget.
 
 ## Deviations from Paper
 

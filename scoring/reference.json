@@ -2,7 +2,7 @@
   "experiments": {
     "pretraining_objective_scaled_librispeech": {
       "description": "Pretraining objective comparison from the paper's Table 6 / Figure 2, adapted to the scaled LibriSpeech gym setting.",
-      "weight": 1.0,
+      "weight": 0.7,
       "primary_metric": "negative_elbo",
       "metrics": {
         "negative_elbo": {
@@ -35,6 +35,33 @@
           "type": "proposed",
           "negative_elbo": 7.50,
           "elbo_improvement_vs_hubert": 0.29,
+          "epochs": 150
+        }
+      }
+    },
+    "pretraining_objective_random_init_scaled_librispeech": {
+      "description": "Optimization comparison under random codebook initialization from the paper's Table 6, adapted to the scaled LibriSpeech gym setting.",
+      "weight": 0.3,
+      "primary_metric": "negative_elbo",
+      "metrics": {
+        "negative_elbo": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "epochs": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
+      },
+      "results": {
+        "masked_vpc_gumbel": {
+          "type": "proposed",
+          "negative_elbo": 7.48,
+          "epochs": 150
+        },
+        "masked_vpc_marginal": {
+          "type": "proposed",
+          "negative_elbo": 8.70,
           "epochs": 150
         }
       }

@@ -16,6 +16,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-dir", default="checkpoints/vpc_reproduction")
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument("--experiment-name", default="pretraining_objective_scaled_librispeech")
+    parser.add_argument("--append", action="store_true")
     args = parser.parse_args()
 
     metrics = load_metrics(Path(args.run_dir))
@@ -37,15 +39,14 @@ def main() -> None:
             results["hubert_obj"]["negative_elbo"] - results["masked_vpc_marginal"]["negative_elbo"]
         )
 
-    scores = {
-        "experiments": {
-            "pretraining_objective_scaled_librispeech": {
-                "results": results,
-            }
-        }
-    }
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
+    if args.append and output.exists():
+        scores = json.loads(output.read_text())
+        scores.setdefault("experiments", {})
+    else:
+        scores = {"experiments": {}}
+    scores["experiments"][args.experiment_name] = {"results": results}
     output.write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))
 
