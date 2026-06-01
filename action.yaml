@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Longer scaled run with deterministic eval masks and both Masked-VPC Gumbel and marginal variants to test whether VPC improves negative ELBO over HuBERT Obj."
+action: done
+milestone: core_claim
+notes: "Reproduced the core pretraining-objective claim on scaled LibriSpeech: Masked-VPC Gumbel and marginal both improve negative ELBO over HuBERT Obj; environment packaged and validated."

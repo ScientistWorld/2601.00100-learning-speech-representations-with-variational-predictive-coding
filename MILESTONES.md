@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -28,5 +28,10 @@
 - HuBERT Obj and Masked-VPC Gumbel both trained and evaluated on LibriSpeech `dev-clean`.
 - The run did not yet support the core claim because Masked-VPC Gumbel's final negative ELBO was slightly worse than HuBERT Obj, so the next job uses deterministic evaluation masks, more epochs, and includes the marginal variant.
 
+### [2026-06-01 21:55] - core_claim
+- The 40-epoch deterministic-evaluation run completed successfully for HuBERT Obj, Masked-VPC Gumbel, and Masked-VPC Marginal.
+- HuBERT Obj reached negative ELBO 9.5444; Masked-VPC Gumbel reached 9.5018 and Masked-VPC Marginal reached 9.5106.
+- Both proposed VPC variants improved the primary metric under matched scaled LibriSpeech settings, supporting the paper's core claim.
+
 ## Stop Justification
-- Not stopped.
+- Stopping at `core_claim`: the reusable environment is packaged, validated, and contains a reproduced core objective comparison. Larger downstream SUPERB-style experiments remain out of scope for the current compute budget.

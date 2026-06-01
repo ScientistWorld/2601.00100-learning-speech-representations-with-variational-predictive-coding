@@ -6,6 +6,7 @@
 - `python validate.py` passes before the first job submission.
 - LibriSpeech `dev-clean` was downloaded into `data/downloads/` for the scaled reproduction.
 - The HuBERT Obj and Masked-VPC Gumbel implementations run end to end on GPU and produce method artifacts plus `scoring/scores.json`.
+- The core pretraining-objective claim is reproduced on the scaled setup: both Masked-VPC variants lower negative ELBO relative to the HuBERT-style hard-codebook objective.
 
 ## Results
 
@@ -13,19 +14,25 @@
   - HuBERT Obj negative ELBO: 9.7244
   - Masked-VPC Gumbel negative ELBO: 9.7474
   - Improvement vs HuBERT: -0.0230
-- This reaches `method_runs` but not `core_claim`; the final metric does not yet support the paper's improvement claim.
+- This reached `method_runs` but not `core_claim`; the final metric did not yet support the paper's improvement claim.
+- Second completed scaled run, 40 epochs with deterministic evaluation masks and the marginal variant included:
+  - HuBERT Obj negative ELBO: 9.5444
+  - Masked-VPC Gumbel negative ELBO: 9.5018
+  - Masked-VPC Gumbel improvement vs HuBERT: 0.0426
+  - Masked-VPC Marginal negative ELBO: 9.5106
+  - Masked-VPC Marginal improvement vs HuBERT: 0.0339
+- This reaches `core_claim`: the paper's soft/joint VPC objective improves the masked predictive negative ELBO over the HuBERT-style hard offline codebook reference under the reusable scaled LibriSpeech protocol.
 
 ## Remaining
 
-- Run a longer deterministic-evaluation job with both Gumbel and marginal Masked-VPC variants.
-- If one proposed VPC variant improves negative ELBO over the HuBERT-style reference under matched settings, update to `core_claim`.
-- If not, continue debugging scale, initialization, learning rate, or codebook optimization.
+- Higher milestones would require expanding beyond the core objective comparison, for example more seeds, more LibriSpeech subsets, or downstream SUPERB-style fine-tuning/evaluation.
+- The current packaged gym is intended to support future agents optimizing the same pretraining-objective experiment first.
 
 ## Issues
 
 - Local login-node Python does not have the required ML packages, so only syntax checks and validator checks were run locally. Actual training is deferred to the compute job.
 - First GPU job failed before training because `torchaudio.load` required TorchCodec in the installed torchaudio build. The dataset loader now uses `soundfile` for FLAC decoding and keeps torchaudio for Mel feature extraction.
-- The successful 8-epoch run was close but noisy: Masked-VPC reached a lower negative ELBO than HuBERT at epoch 7 but not at the final epoch. Evaluation masks are now deterministic across variants and epochs.
+- The successful 8-epoch run was close but noisy: Masked-VPC reached a lower negative ELBO than HuBERT at epoch 7 but not at the final epoch. Deterministic evaluation masks and a longer run resolved this for the core comparison.
 
 ## Deviations from Paper
 
