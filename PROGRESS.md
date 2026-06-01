@@ -23,19 +23,28 @@
   - Masked-VPC Marginal negative ELBO: 9.5106
   - Masked-VPC Marginal improvement vs HuBERT: 0.0339
 - This reaches `core_claim`: the paper's soft/joint VPC objective improves the masked predictive negative ELBO over the HuBERT-style hard offline codebook reference under the reusable scaled LibriSpeech protocol.
+- Third completed scaled run, 30 epochs on 128 LibriSpeech `dev-clean` utterances:
+  - HuBERT Obj negative ELBO: 9.5933
+  - Masked-VPC Gumbel negative ELBO: 9.5780
+  - Masked-VPC Gumbel improvement vs HuBERT: 0.0152
+  - Masked-VPC Marginal negative ELBO: 9.5749
+  - Masked-VPC Marginal improvement vs HuBERT: 0.0184
+- Additional random-codebook-initialization run, 30 epochs on 128 utterances:
+  - Masked-VPC Gumbel negative ELBO: 13.7829
+  - Masked-VPC Marginal negative ELBO: 13.7546
+  - Both methods train and reduce the VPC objective from a harder initialization. This setting did not reproduce the paper's Gumbel-over-marginal ordering at the scaled size, so it is evidence of additional execution coverage rather than a secondary claim match.
+- The additional successful core comparison reaches `core_claim_plus`.
 
 ## Remaining
 
-- A new `core_claim_plus` job is prepared to rerun the core k-means++ comparison and append a random-codebook-initialization VPC comparison, matching an additional optimization axis from Table 6.
-- The continuation audit found that this extension had not yet produced a completed job artifact in `jobs/`, so it is being resubmitted.
-- Higher milestones beyond that would require more seeds, more LibriSpeech subsets, or downstream SUPERB-style fine-tuning/evaluation.
+- Higher milestones beyond `core_claim_plus` would require implementing and evaluating downstream probing/ASR, Future-VPC versus Masked-VPC, Masked-NCE, or second-iteration training.
 
 ## Issues
 
 - Local login-node Python does not have the required ML packages, so only syntax checks and validator checks were run locally. Actual training is deferred to the compute job.
 - First GPU job failed before training because `torchaudio.load` required TorchCodec in the installed torchaudio build. The dataset loader now uses `soundfile` for FLAC decoding and keeps torchaudio for Mel feature extraction.
 - The successful 8-epoch run was close but noisy: Masked-VPC reached a lower negative ELBO than HuBERT at epoch 7 but not at the final epoch. Deterministic evaluation masks and a longer run resolved this for the core comparison.
-- The next job intentionally uses 30 epochs and 128 utterances for each setting to add coverage while staying within the remaining GPU budget.
+- The random-initialization scaled result is much worse in absolute negative ELBO than the k-means++ setting and does not match the paper's Gumbel/marginal ordering; this likely reflects the small model/data/epoch budget and should not be counted as a secondary-claim reproduction.
 
 ## Deviations from Paper
 
