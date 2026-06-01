@@ -1,0 +1,18 @@
+{
+  "experiments": {
+    "pretraining_objective_scaled_librispeech": {
+      "results": {
+        "hubert_obj": {
+          "negative_elbo": 9.724398612976074,
+          "epochs": 8,
+          "elbo_improvement_vs_hubert": 0.0
+        },
+        "masked_vpc_gumbel": {
+          "negative_elbo": 9.747350454330444,
+          "epochs": 8,
+          "elbo_improvement_vs_hubert": -0.022951841354370117
+        }
+      }
+    }
+  }
+}
