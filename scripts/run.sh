@@ -1,5 +1,5 @@
 #!/bin/bash
-# Current job: smoke test + timing + short pilot of the rebuilt gym (see hardening/smoke.sh).
+# Current job: main hardening run (reference, seeds, variants, shortcuts; see hardening/run_main.sh).
 set -uo pipefail
 cd "$(dirname "$0")/.."
-bash hardening/smoke.sh
+bash hardening/run_main.sh

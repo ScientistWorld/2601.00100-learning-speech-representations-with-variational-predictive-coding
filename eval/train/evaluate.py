@@ -16,12 +16,15 @@ Experiments
       frames are zeroed before the model sees them.
   downstream_phone_probe_scaled_librispeech
       phone_frame_error_rate: frame-level phone classification error (%) of a
-      linear probe on frozen hidden states (best layer chosen on probe-dev
-      speakers, error reported on disjoint probe-test speakers).
+      linear (softmax) probe trained to convergence on frozen hidden states of
+      probe-train speakers; the layer is chosen on probe-dev speakers and the
+      error is reported on disjoint probe-test speakers.
 
 A run that is missing, breaks the interface, exceeds the parameter budget,
 uses another codebook size, or returns non-finite values gets the failure value
-in every metric of every experiment.
+in every metric of every experiment. negative_elbo is capped at the failure
+value (11.5 nats, above a context-free predictor's ~11), so no run scores
+worse than a failed one.
 """
 from __future__ import annotations
 
@@ -67,15 +70,13 @@ SELECTION_SEED = 1717
 
 # Probe protocol
 PROBE_SPEAKERS = (20, 5, 15)       # probe-train / probe-dev / probe-test speakers
-PROBE_UTTS_PER_SPEAKER = 12
-PROBE_EPOCHS = 10
-PROBE_LR = 1e-3
-PROBE_BATCH = 1024
-PROBE_SEED = 0
+PROBE_UTTS_PER_SPEAKER = 25
+PROBE_L2 = 1e-4                    # on the mean cross entropy, standardised inputs
+PROBE_MAX_ITER = 300               # full-batch L-BFGS iterations
 LAYER_GROUP = 4
 
 # Failure values (worst value of each metric)
-FAIL = {"negative_elbo": 15.0, "phone_frame_error_rate": 100.0}
+FAIL = {"negative_elbo": 11.5, "phone_frame_error_rate": 100.0}
 
 PHONES = [
     "AA", "AE", "AH", "AO", "AW", "AY", "B", "CH", "D", "DH", "EH", "ER", "EY", "F", "G", "HH",
@@ -278,28 +279,25 @@ def hidden_layers(module, items, layers: range | None, device: torch.device):
 
 
 def train_probe(xtr, ytr, xdv, ydv, xte, yte, device) -> tuple[float, float]:
+    """Multinomial logistic regression, full-batch L-BFGS from zero init (deterministic)."""
     mean = xtr.mean(0, keepdim=True)
     std = xtr.std(0, keepdim=True).clamp_min(1e-5)
     xtr, xdv, xte = (xtr - mean) / std, (xdv - mean) / std, (xte - mean) / std
-    g = torch.Generator(device="cpu")
-    g.manual_seed(PROBE_SEED)
-    probe = torch.nn.Linear(xtr.shape[1], len(PHONES))
+    w = torch.zeros(xtr.shape[1], len(PHONES), device=device, requires_grad=True)
+    b = torch.zeros(len(PHONES), device=device, requires_grad=True)
+    opt = torch.optim.LBFGS([w, b], lr=1.0, max_iter=PROBE_MAX_ITER, history_size=20,
+                            tolerance_grad=1e-6, tolerance_change=1e-9, line_search_fn="strong_wolfe")
+
+    def closure():
+        opt.zero_grad()
+        loss = F.cross_entropy(xtr @ w + b, ytr) + PROBE_L2 * w.pow(2).sum()
+        loss.backward()
+        return loss
+
+    with torch.enable_grad():
+        opt.step(closure)
     with torch.no_grad():
-        probe.weight.copy_(torch.randn(probe.weight.shape, generator=g) * 0.01)
-        probe.bias.zero_()
-    probe = probe.to(device)
-    opt = torch.optim.Adam(probe.parameters(), lr=PROBE_LR)
-    n = xtr.shape[0]
-    for _ in range(PROBE_EPOCHS):
-        perm = torch.randperm(n, generator=g).to(device)
-        for b in range(0, n, PROBE_BATCH):
-            idx = perm[b:b + PROBE_BATCH]
-            loss = F.cross_entropy(probe(xtr[idx]), ytr[idx])
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            opt.step()
-    with torch.no_grad():
-        err = lambda x, y: float((probe(x).argmax(-1) != y).float().mean()) * 100.0  # noqa: E731
+        err = lambda x, y: float(((x @ w + b).argmax(-1) != y).float().mean()) * 100.0  # noqa: E731
         return err(xdv, ydv), err(xte, yte)
 
 
@@ -346,6 +344,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--exports-dir", default="checkpoints/exports")
     ap.add_argument("--output", default="scoring/scores_train.json")
+    ap.add_argument("--device", default="")
     args = ap.parse_args()
 
     out_path = Path(args.output)
@@ -354,7 +353,7 @@ def main() -> None:
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     torch.set_num_threads(max(1, len(os.sched_getaffinity(0))))
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
 
     exports = Path(args.exports_dir)
     methods = sorted(p.name for p in exports.iterdir() if p.is_dir() and not p.name.startswith(".")) if exports.is_dir() else []

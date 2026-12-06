@@ -1,33 +1,14 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Paper's method: Masked-VPC (soft-min q, codebook optimised jointly with the encoder),
+# with the expectation over codes computed by exact marginalisation and by a Gumbel-softmax
+# sample. Exports checkpoints/exports/<variant>/model.ts.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
+# Usage: bash scripts/method.sh   (env VARIANTS, SEED, EPOCHS, DEVICE optional)
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
-
-python -m method.train \
-  --data-root data/downloads \
-  --split dev-clean \
-  --manifest data/manifests/dev-clean.jsonl \
-  --output-dir "${OUTPUT_DIR:-checkpoints/vpc_reproduction}" \
-  --variants ${VARIANTS:-hubert_obj masked_vpc_gumbel masked_vpc_marginal} \
-  --max-utts "${MAX_UTTS:-96}" \
-  --max-frames "${MAX_FRAMES:-500}" \
-  --epochs "${EPOCHS:-60}" \
-  --batch-size "${BATCH_SIZE:-8}" \
-  --d-model "${D_MODEL:-128}" \
-  --layers "${LAYERS:-2}" \
-  --heads "${HEADS:-4}" \
-  --ff-dim "${FF_DIM:-512}" \
-  --codebook-size "${CODEBOOK_SIZE:-50}" \
-  --codebook-init "${CODEBOOK_INIT:-kmeans++}" \
-  --kmeans-frames "${KMEANS_FRAMES:-20000}" \
-  --eval-batches "${EVAL_BATCHES:-8}" \
-  --seed "${SEED:-13}"
-
-bash scripts/evaluate.sh "${OUTPUT_DIR:-checkpoints/vpc_reproduction}" "${EXPERIMENT_NAME:-pretraining_objective_scaled_librispeech}"
+for v in ${VARIANTS:-masked_vpc_marginal masked_vpc_gumbel}; do
+  python -m method.train --variant "$v" \
+    --manifest data/manifests/train-clean-100.jsonl \
+    --export-dir "checkpoints/exports/$v" \
+    --epochs "${EPOCHS:-150}" --seed "${SEED:-13}" ${DEVICE:+--device "$DEVICE"}
+done

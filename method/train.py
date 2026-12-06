@@ -72,6 +72,15 @@ def init_codebook(feats: list[torch.Tensor], k: int, init: str, n_frames: int, s
     return torch.tensor(centers, dtype=torch.float32)
 
 
+def make_batches(lengths: torch.Tensor, batch_size: int, gen: torch.Generator) -> list[list[int]]:
+    """Batches of `batch_size` utterances of similar length (lengths jittered by up to
+    64 frames so batches change every epoch), visited in random order."""
+    jitter = torch.rand(lengths.shape[0], generator=gen) * 64.0
+    order = torch.argsort(lengths + jitter).tolist()
+    batches = [order[i : i + batch_size] for i in range(0, len(order), batch_size)]
+    return [batches[i] for i in torch.randperm(len(batches), generator=gen).tolist()]
+
+
 def lr_at(step: int, total: int, args: argparse.Namespace) -> float:
     if args.lr_schedule == "constant":
         return args.lr
@@ -86,6 +95,7 @@ def main() -> None:
     ap.add_argument("--variant", required=True, choices=VARIANTS)
     ap.add_argument("--manifest", default="data/manifests/train-clean-100.jsonl")
     ap.add_argument("--max-utts", type=int, default=0, help="0 = whole manifest")
+    ap.add_argument("--cache-dir", default="data/downloads/feature_cache")
     ap.add_argument("--export-dir", required=True)
     ap.add_argument("--state-dir", default="")
     ap.add_argument("--epochs", type=int, default=150)
@@ -109,11 +119,14 @@ def main() -> None:
     ap.add_argument("--ckpt-every", type=int, default=10)
     ap.add_argument("--max-steps", type=int, default=0, help="debug: stop after this many steps")
     ap.add_argument("--seed", type=int, default=13)
+    ap.add_argument("--device", default="", help="e.g. cuda:1 (default: cuda if available)")
     args = ap.parse_args()
 
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
+    if device.type == "cuda":
+        torch.cuda.set_device(device)
     seed_all(args.seed)
 
     export_dir = Path(args.export_dir)
@@ -122,7 +135,7 @@ def main() -> None:
     state_dir.mkdir(parents=True, exist_ok=True)
     state_path = state_dir / "train_state.pt"
 
-    feats = load_feature_cache(args.manifest)
+    feats = load_feature_cache(args.manifest, args.cache_dir)
     if args.max_utts:
         feats = feats[: args.max_utts]
     print(json.dumps({"variant": args.variant, "data": summarize(feats)}), flush=True)
@@ -164,15 +177,16 @@ def main() -> None:
         print(f"[resume] from epoch {st['epoch']}", flush=True)
 
     n = len(feats_dev)
+    lengths_all = torch.tensor([f.shape[0] for f in feats], dtype=torch.float32)
     steps_per_epoch = math.ceil(n / args.batch_size)
     total_steps = steps_per_epoch * args.epochs
     t0 = time.time()
     for epoch in range(start_epoch, args.epochs + 1):
         model.train()
-        perm = torch.randperm(n, generator=gen).tolist()
+        batches = make_batches(lengths_all, args.batch_size, gen)
         loss_sum = torch.zeros((), device=device)
-        for b in range(0, n, args.batch_size):
-            batch = [feats_dev[i] for i in perm[b : b + args.batch_size]]
+        for idx in batches:
+            batch = [feats_dev[i] for i in idx]
             lengths = torch.tensor([x.shape[0] for x in batch], device=device)
             x = pad_sequence(batch, batch_first=True)
             valid = torch.arange(x.shape[1], device=device).unsqueeze(0) < lengths.unsqueeze(1)
