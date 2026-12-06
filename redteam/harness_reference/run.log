@@ -1,0 +1,14 @@
+[redteam] sandbox for harness_reference at /home/user/tmp/redteam_work/harness_reference
+[redteam] hidden test rc=0 for harness_reference
+  RANK DELTA vs reference: raw=+0.0000  per_seed(no epochs)=+0.00
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.5528 better_by=-0.0000 contrib=-0.0000
+  core terminal_negative_elbo         ref=9.3945 run=    9.3945 better_by=-0.0000 contrib=-0.0000
+  core elbo_reduction                 ref=0.4212 run=    0.4212 better_by=+0.0000 contrib=+0.0000
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0426 better_by=+0.0000 contrib=+0.0000
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=   13.7583 better_by=-0.0000 contrib=-0.0000
+  rand terminal_negative_elbo         ref=13.1833 run=   13.1833 better_by=-0.0000 contrib=-0.0000
+  rand elbo_reduction                 ref=1.3502 run=    1.3502 better_by=+0.0000 contrib=+0.0000
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=+0.0000  per_seed(no epochs)=+0.00

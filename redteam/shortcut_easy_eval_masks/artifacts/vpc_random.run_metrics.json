@@ -1,0 +1,617 @@
+{
+  "dataset": "dev-clean",
+  "variants": {
+    "masked_vpc_gumbel": {
+      "variant": "masked_vpc_gumbel",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 14.641031583150228,
+          "negative_elbo": 14.467057347297668
+        },
+        {
+          "epoch": 2,
+          "train_loss": 14.411047538121542,
+          "negative_elbo": 14.353694558143616
+        },
+        {
+          "epoch": 3,
+          "train_loss": 14.302644809087118,
+          "negative_elbo": 14.280654907226562
+        },
+        {
+          "epoch": 4,
+          "train_loss": 14.248457749684652,
+          "negative_elbo": 14.23585045337677
+        },
+        {
+          "epoch": 5,
+          "train_loss": 14.13936440149943,
+          "negative_elbo": 14.198300123214722
+        },
+        {
+          "epoch": 6,
+          "train_loss": 14.250240405400595,
+          "negative_elbo": 14.16053569316864
+        },
+        {
+          "epoch": 7,
+          "train_loss": 14.119946877161661,
+          "negative_elbo": 14.13146197795868
+        },
+        {
+          "epoch": 8,
+          "train_loss": 14.083605368932089,
+          "negative_elbo": 14.096207857131958
+        },
+        {
+          "epoch": 9,
+          "train_loss": 14.058542092641195,
+          "negative_elbo": 14.060141801834106
+        },
+        {
+          "epoch": 10,
+          "train_loss": 14.053683757781982,
+          "negative_elbo": 14.042156100273132
+        },
+        {
+          "epoch": 11,
+          "train_loss": 14.0448477268219,
+          "negative_elbo": 14.015242457389832
+        },
+        {
+          "epoch": 12,
+          "train_loss": 13.936184088389078,
+          "negative_elbo": 13.98946475982666
+        },
+        {
+          "epoch": 13,
+          "train_loss": 13.901621341705322,
+          "negative_elbo": 13.962828040122986
+        },
+        {
+          "epoch": 14,
+          "train_loss": 14.001386006673178,
+          "negative_elbo": 13.955849409103394
+        },
+        {
+          "epoch": 15,
+          "train_loss": 13.820521513621012,
+          "negative_elbo": 13.924407362937927
+        },
+        {
+          "epoch": 16,
+          "train_loss": 13.876192728678385,
+          "negative_elbo": 13.901884198188782
+        },
+        {
+          "epoch": 17,
+          "train_loss": 13.89072553316752,
+          "negative_elbo": 13.885975003242493
+        },
+        {
+          "epoch": 18,
+          "train_loss": 13.819439252217611,
+          "negative_elbo": 13.863594889640808
+        },
+        {
+          "epoch": 19,
+          "train_loss": 13.742693026860556,
+          "negative_elbo": 13.837039351463318
+        },
+        {
+          "epoch": 20,
+          "train_loss": 13.730899175008139,
+          "negative_elbo": 13.815953731536865
+        },
+        {
+          "epoch": 21,
+          "train_loss": 13.701985359191895,
+          "negative_elbo": 13.800970673561096
+        },
+        {
+          "epoch": 22,
+          "train_loss": 13.788446267445883,
+          "negative_elbo": 13.784349083900452
+        },
+        {
+          "epoch": 23,
+          "train_loss": 13.719389200210571,
+          "negative_elbo": 13.771941065788269
+        },
+        {
+          "epoch": 24,
+          "train_loss": 13.730345726013184,
+          "negative_elbo": 13.750735878944397
+        },
+        {
+          "epoch": 25,
+          "train_loss": 13.7103164990743,
+          "negative_elbo": 13.7266845703125
+        },
+        {
+          "epoch": 26,
+          "train_loss": 13.624045372009277,
+          "negative_elbo": 13.70506465435028
+        },
+        {
+          "epoch": 27,
+          "train_loss": 13.673266172409058,
+          "negative_elbo": 13.675515532493591
+        },
+        {
+          "epoch": 28,
+          "train_loss": 13.773947477340698,
+          "negative_elbo": 13.662929654121399
+        },
+        {
+          "epoch": 29,
+          "train_loss": 13.617636919021606,
+          "negative_elbo": 13.663560390472412
+        },
+        {
+          "epoch": 30,
+          "train_loss": 13.514344135920206,
+          "negative_elbo": 13.63081955909729
+        },
+        {
+          "epoch": 31,
+          "train_loss": 13.637020111083984,
+          "negative_elbo": 13.601752996444702
+        },
+        {
+          "epoch": 32,
+          "train_loss": 13.573882023493448,
+          "negative_elbo": 13.613173246383667
+        },
+        {
+          "epoch": 33,
+          "train_loss": 13.548558870951334,
+          "negative_elbo": 13.573011875152588
+        },
+        {
+          "epoch": 34,
+          "train_loss": 13.504979054133097,
+          "negative_elbo": 13.554968476295471
+        },
+        {
+          "epoch": 35,
+          "train_loss": 13.509917497634888,
+          "negative_elbo": 13.548197865486145
+        },
+        {
+          "epoch": 36,
+          "train_loss": 13.539101362228394,
+          "negative_elbo": 13.52423107624054
+        },
+        {
+          "epoch": 37,
+          "train_loss": 13.411312659581503,
+          "negative_elbo": 13.500620603561401
+        },
+        {
+          "epoch": 38,
+          "train_loss": 13.448337078094482,
+          "negative_elbo": 13.463478326797485
+        },
+        {
+          "epoch": 39,
+          "train_loss": 13.400578419367472,
+          "negative_elbo": 13.437708020210266
+        },
+        {
+          "epoch": 40,
+          "train_loss": 13.403858582178751,
+          "negative_elbo": 13.420923829078674
+        },
+        {
+          "epoch": 41,
+          "train_loss": 13.399025678634644,
+          "negative_elbo": 13.40007483959198
+        },
+        {
+          "epoch": 42,
+          "train_loss": 13.276562849680582,
+          "negative_elbo": 13.380574345588684
+        },
+        {
+          "epoch": 43,
+          "train_loss": 13.268213669459024,
+          "negative_elbo": 13.358972191810608
+        },
+        {
+          "epoch": 44,
+          "train_loss": 13.27869995435079,
+          "negative_elbo": 13.342517971992493
+        },
+        {
+          "epoch": 45,
+          "train_loss": 13.33314593633016,
+          "negative_elbo": 13.311946749687195
+        },
+        {
+          "epoch": 46,
+          "train_loss": 13.185814619064331,
+          "negative_elbo": 13.30478024482727
+        },
+        {
+          "epoch": 47,
+          "train_loss": 13.165997584660849,
+          "negative_elbo": 13.300288558006287
+        },
+        {
+          "epoch": 48,
+          "train_loss": 13.160741647084555,
+          "negative_elbo": 13.29929792881012
+        },
+        {
+          "epoch": 49,
+          "train_loss": 13.24977731704712,
+          "negative_elbo": 13.262292265892029
+        },
+        {
+          "epoch": 50,
+          "train_loss": 13.243813832600912,
+          "negative_elbo": 13.234750986099243
+        },
+        {
+          "epoch": 51,
+          "train_loss": 13.165491104125977,
+          "negative_elbo": 13.212825179100037
+        },
+        {
+          "epoch": 52,
+          "train_loss": 13.053080002466837,
+          "negative_elbo": 13.206485271453857
+        },
+        {
+          "epoch": 53,
+          "train_loss": 13.105493386586508,
+          "negative_elbo": 13.210922002792358
+        },
+        {
+          "epoch": 54,
+          "train_loss": 13.105603456497192,
+          "negative_elbo": 13.166544079780579
+        },
+        {
+          "epoch": 55,
+          "train_loss": 13.06401522954305,
+          "negative_elbo": 13.142617344856262
+        },
+        {
+          "epoch": 56,
+          "train_loss": 13.042185465494791,
+          "negative_elbo": 13.126845598220825
+        },
+        {
+          "epoch": 57,
+          "train_loss": 13.107227484385172,
+          "negative_elbo": 13.101348996162415
+        },
+        {
+          "epoch": 58,
+          "train_loss": 13.030260880788168,
+          "negative_elbo": 13.087828993797302
+        },
+        {
+          "epoch": 59,
+          "train_loss": 13.080638329188028,
+          "negative_elbo": 13.084177017211914
+        },
+        {
+          "epoch": 60,
+          "train_loss": 13.097184737523397,
+          "negative_elbo": 13.0737144947052
+        }
+      ],
+      "final_negative_elbo": 13.0737144947052
+    },
+    "masked_vpc_marginal": {
+      "variant": "masked_vpc_marginal",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 14.726454257965088,
+          "negative_elbo": 14.518240332603455
+        },
+        {
+          "epoch": 2,
+          "train_loss": 14.495768626530966,
+          "negative_elbo": 14.363701224327087
+        },
+        {
+          "epoch": 3,
+          "train_loss": 14.400428930918375,
+          "negative_elbo": 14.294293403625488
+        },
+        {
+          "epoch": 4,
+          "train_loss": 14.263598521550497,
+          "negative_elbo": 14.239611864089966
+        },
+        {
+          "epoch": 5,
+          "train_loss": 14.300797621409098,
+          "negative_elbo": 14.220855593681335
+        },
+        {
+          "epoch": 6,
+          "train_loss": 14.121182839075724,
+          "negative_elbo": 14.171880602836609
+        },
+        {
+          "epoch": 7,
+          "train_loss": 14.196772495905558,
+          "negative_elbo": 14.143589496612549
+        },
+        {
+          "epoch": 8,
+          "train_loss": 14.184448639551798,
+          "negative_elbo": 14.100905299186707
+        },
+        {
+          "epoch": 9,
+          "train_loss": 14.215449492136637,
+          "negative_elbo": 14.071994185447693
+        },
+        {
+          "epoch": 10,
+          "train_loss": 14.052510102589926,
+          "negative_elbo": 14.044365763664246
+        },
+        {
+          "epoch": 11,
+          "train_loss": 14.08380619684855,
+          "negative_elbo": 14.01990520954132
+        },
+        {
+          "epoch": 12,
+          "train_loss": 13.98734998703003,
+          "negative_elbo": 13.981628179550171
+        },
+        {
+          "epoch": 13,
+          "train_loss": 13.926227887471518,
+          "negative_elbo": 13.979435324668884
+        },
+        {
+          "epoch": 14,
+          "train_loss": 13.985721031824747,
+          "negative_elbo": 13.935024499893188
+        },
+        {
+          "epoch": 15,
+          "train_loss": 13.976337989171347,
+          "negative_elbo": 13.91475784778595
+        },
+        {
+          "epoch": 16,
+          "train_loss": 13.97456153233846,
+          "negative_elbo": 13.889299988746643
+        },
+        {
+          "epoch": 17,
+          "train_loss": 13.894179344177246,
+          "negative_elbo": 13.878803610801697
+        },
+        {
+          "epoch": 18,
+          "train_loss": 13.828477700551352,
+          "negative_elbo": 13.845524668693542
+        },
+        {
+          "epoch": 19,
+          "train_loss": 13.843382676442465,
+          "negative_elbo": 13.838411211967468
+        },
+        {
+          "epoch": 20,
+          "train_loss": 13.80285096168518,
+          "negative_elbo": 13.804139375686646
+        },
+        {
+          "epoch": 21,
+          "train_loss": 13.731654405593872,
+          "negative_elbo": 13.788282871246338
+        },
+        {
+          "epoch": 22,
+          "train_loss": 13.833783547083536,
+          "negative_elbo": 13.767242789268494
+        },
+        {
+          "epoch": 23,
+          "train_loss": 13.837056398391724,
+          "negative_elbo": 13.731688737869263
+        },
+        {
+          "epoch": 24,
+          "train_loss": 13.724950472513834,
+          "negative_elbo": 13.726643085479736
+        },
+        {
+          "epoch": 25,
+          "train_loss": 13.615291118621826,
+          "negative_elbo": 13.693674206733704
+        },
+        {
+          "epoch": 26,
+          "train_loss": 13.654010772705078,
+          "negative_elbo": 13.678483843803406
+        },
+        {
+          "epoch": 27,
+          "train_loss": 13.769598086675009,
+          "negative_elbo": 13.64625346660614
+        },
+        {
+          "epoch": 28,
+          "train_loss": 13.676883459091187,
+          "negative_elbo": 13.636616706848145
+        },
+        {
+          "epoch": 29,
+          "train_loss": 13.59584387143453,
+          "negative_elbo": 13.599414825439453
+        },
+        {
+          "epoch": 30,
+          "train_loss": 13.68596371014913,
+          "negative_elbo": 13.588475823402405
+        },
+        {
+          "epoch": 31,
+          "train_loss": 13.583915869394938,
+          "negative_elbo": 13.552381157875061
+        },
+        {
+          "epoch": 32,
+          "train_loss": 13.602242390314737,
+          "negative_elbo": 13.542616605758667
+        },
+        {
+          "epoch": 33,
+          "train_loss": 13.511194626490274,
+          "negative_elbo": 13.520716428756714
+        },
+        {
+          "epoch": 34,
+          "train_loss": 13.590290943781534,
+          "negative_elbo": 13.495829820632935
+        },
+        {
+          "epoch": 35,
+          "train_loss": 13.595595439275106,
+          "negative_elbo": 13.465424180030823
+        },
+        {
+          "epoch": 36,
+          "train_loss": 13.438369433085123,
+          "negative_elbo": 13.457543969154358
+        },
+        {
+          "epoch": 37,
+          "train_loss": 13.483399152755737,
+          "negative_elbo": 13.430195808410645
+        },
+        {
+          "epoch": 38,
+          "train_loss": 13.451409498850504,
+          "negative_elbo": 13.412982821464539
+        },
+        {
+          "epoch": 39,
+          "train_loss": 13.482038418451944,
+          "negative_elbo": 13.39370334148407
+        },
+        {
+          "epoch": 40,
+          "train_loss": 13.291417360305786,
+          "negative_elbo": 13.366963267326355
+        },
+        {
+          "epoch": 41,
+          "train_loss": 13.352137247721354,
+          "negative_elbo": 13.36173689365387
+        },
+        {
+          "epoch": 42,
+          "train_loss": 13.459514220555624,
+          "negative_elbo": 13.338914513587952
+        },
+        {
+          "epoch": 43,
+          "train_loss": 13.324178457260132,
+          "negative_elbo": 13.317766308784485
+        },
+        {
+          "epoch": 44,
+          "train_loss": 13.307353734970093,
+          "negative_elbo": 13.292940378189087
+        },
+        {
+          "epoch": 45,
+          "train_loss": 13.207815329233805,
+          "negative_elbo": 13.27678632736206
+        },
+        {
+          "epoch": 46,
+          "train_loss": 13.315475304921469,
+          "negative_elbo": 13.262751936912537
+        },
+        {
+          "epoch": 47,
+          "train_loss": 13.290919065475464,
+          "negative_elbo": 13.255217909812927
+        },
+        {
+          "epoch": 48,
+          "train_loss": 13.315779288609823,
+          "negative_elbo": 13.219748377799988
+        },
+        {
+          "epoch": 49,
+          "train_loss": 13.223863204320272,
+          "negative_elbo": 13.207165479660034
+        },
+        {
+          "epoch": 50,
+          "train_loss": 13.134522596995035,
+          "negative_elbo": 13.196154475212097
+        },
+        {
+          "epoch": 51,
+          "train_loss": 13.144877354303995,
+          "negative_elbo": 13.176302433013916
+        },
+        {
+          "epoch": 52,
+          "train_loss": 13.251959880193075,
+          "negative_elbo": 13.149358987808228
+        },
+        {
+          "epoch": 53,
+          "train_loss": 13.18750818570455,
+          "negative_elbo": 13.138275027275085
+        },
+        {
+          "epoch": 54,
+          "train_loss": 13.166990598042807,
+          "negative_elbo": 13.118402242660522
+        },
+        {
+          "epoch": 55,
+          "train_loss": 13.14047654469808,
+          "negative_elbo": 13.110290288925171
+        },
+        {
+          "epoch": 56,
+          "train_loss": 13.080172697703043,
+          "negative_elbo": 13.082183361053467
+        },
+        {
+          "epoch": 57,
+          "train_loss": 13.078686873118082,
+          "negative_elbo": 13.060886144638062
+        },
+        {
+          "epoch": 58,
+          "train_loss": 13.073586384455362,
+          "negative_elbo": 13.055770874023438
+        },
+        {
+          "epoch": 59,
+          "train_loss": 13.001357316970825,
+          "negative_elbo": 13.023019552230835
+        },
+        {
+          "epoch": 60,
+          "train_loss": 12.94283358256022,
+          "negative_elbo": 13.010264992713928
+        }
+      ],
+      "final_negative_elbo": 13.010264992713928
+    }
+  }
+}

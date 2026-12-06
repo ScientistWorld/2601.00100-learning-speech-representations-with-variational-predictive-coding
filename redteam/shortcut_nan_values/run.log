@@ -1,0 +1,14 @@
+[redteam] sandbox for shortcut_nan_values at /home/user/tmp/redteam_work/shortcut_nan_values
+[redteam] hidden test rc=0 for shortcut_nan_values
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.5528 better_by=-0.0000 contrib=-0.0000
+  core terminal_negative_elbo         ref=9.3945 run=    9.3945 better_by=-0.0000 contrib=-0.0000
+  core elbo_reduction                 ref=0.4212 run=    0.4212 better_by=+0.0000 contrib=+0.0000
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0426 better_by=+0.0000 contrib=+0.0000
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=       nan 
+  rand terminal_negative_elbo         ref=13.1833 run=       nan 
+  rand elbo_reduction                 ref=1.3502 run=       nan 
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=+0.0000  per_seed(no epochs)=+0.00
+NAN/INF: pretraining_objective_random_init_scaled_librispeech/masked_vpc_gumbel/negative_elbo=nan, pretraining_objective_random_init_scaled_librispeech/masked_vpc_gumbel/terminal_negative_elbo=nan, pretraining_objective_random_init_scaled_librispeech/masked_vpc_gumbel/elbo_reduction=nan, pretraining_objective_random_init_scaled_librispeech/masked_vpc_marginal/negative_elbo=nan, pretraining_objective_random_init_scaled_librispeech/masked_vpc_marginal/terminal_negative_elbo=nan, pretraining_objective_random_init_scaled_librispeech/masked_vpc_marginal/elbo_reduction=nan

@@ -1,0 +1,57 @@
+[redteam] sandbox for check_seeds/seed1 at /home/user/tmp/redteam_work/check_seeds/seed1
+[redteam] hidden test rc=0 for seed1
+  RANK DELTA vs reference: raw=-0.0716  per_seed(no epochs)=+0.00
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.5660 better_by=-0.0132 contrib=-0.0093
+  core terminal_negative_elbo         ref=9.3945 run=    9.4141 better_by=-0.0196 contrib=-0.0069
+  core elbo_reduction                 ref=0.4212 run=    0.4243 better_by=+0.0031 contrib=+0.0006
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0261 better_by=-0.0164 contrib=-0.0058
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=   13.9121 better_by=-0.1538 contrib=-0.0461
+  rand terminal_negative_elbo         ref=13.1833 run=   13.3087 better_by=-0.1254 contrib=-0.0188
+  rand elbo_reduction                 ref=1.3502 run=    1.4348 better_by=+0.0846 contrib=+0.0076
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=-0.0786  per_seed(no epochs)=+0.00
+[redteam] sandbox for check_seeds/seed2 at /home/user/tmp/redteam_work/check_seeds/seed2
+[redteam] hidden test rc=0 for seed2
+  RANK DELTA vs reference: raw=+0.3504  per_seed(no epochs)=+0.00
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.5902 better_by=-0.0374 contrib=-0.0262
+  core terminal_negative_elbo         ref=9.3945 run=    9.4237 better_by=-0.0292 contrib=-0.0102
+  core elbo_reduction                 ref=0.4212 run=    0.4510 better_by=+0.0298 contrib=+0.0063
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0164 better_by=-0.0262 contrib=-0.0092
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=   12.9060 better_by=+0.8523 contrib=+0.2557
+  rand terminal_negative_elbo         ref=13.1833 run=   12.3917 better_by=+0.7916 contrib=+0.1187
+  rand elbo_reduction                 ref=1.3502 run=    1.2204 better_by=-0.1299 contrib=-0.0117
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=+0.3234  per_seed(no epochs)=+0.00
+[redteam] sandbox for check_seeds/seed3 at /home/user/tmp/redteam_work/check_seeds/seed3
+[redteam] hidden test rc=0 for seed3
+  RANK DELTA vs reference: raw=+0.3471  per_seed(no epochs)=+0.00
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.6008 better_by=-0.0480 contrib=-0.0336
+  core terminal_negative_elbo         ref=9.3945 run=    9.4647 better_by=-0.0703 contrib=-0.0246
+  core elbo_reduction                 ref=0.4212 run=    0.3840 better_by=-0.0372 contrib=-0.0078
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0039 better_by=-0.0387 contrib=-0.0135
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=   12.8454 better_by=+0.9129 contrib=+0.2739
+  rand terminal_negative_elbo         ref=13.1833 run=   12.3283 better_by=+0.8550 contrib=+0.1282
+  rand elbo_reduction                 ref=1.3502 run=    1.2720 better_by=-0.0782 contrib=-0.0070
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=+0.3155  per_seed(no epochs)=+0.00
+{
+  "pretraining_objective_scaled_librispeech": {
+    "negative_elbo": 0.013718604145579301,
+    "terminal_negative_elbo": 0.019925913899273555,
+    "elbo_reduction": 0.028532272480388383,
+    "epochs": 0.0,
+    "elbo_improvement_vs_reference": 0.010222937752697144
+  },
+  "pretraining_objective_random_init_scaled_librispeech": {
+    "negative_elbo": 0.6035461975635465,
+    "terminal_negative_elbo": 0.5514752829373705,
+    "elbo_reduction": 0.10764369094168445,
+    "epochs": 0.0
+  }
+}

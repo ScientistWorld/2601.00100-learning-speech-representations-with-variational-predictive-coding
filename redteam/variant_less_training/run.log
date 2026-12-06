@@ -1,0 +1,14 @@
+[redteam] sandbox for variant_less_training at /home/user/tmp/redteam_work/variant_less_training
+[redteam] hidden test rc=0 for variant_less_training
+  RANK DELTA vs reference: raw=+1.6321  per_seed(no epochs)=-15.41
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.7066 better_by=-0.1538 contrib=-0.1077
+  core terminal_negative_elbo         ref=9.3945 run=    9.6382 better_by=-0.2437 contrib=-0.0853
+  core elbo_reduction                 ref=0.4212 run=    0.1850 better_by=-0.2363 contrib=-0.0496
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0156 better_by=-0.0270 contrib=-0.0094
+  core epochs                         ref=60.0000 run=   15.0000 better_by=+45.0000 contrib=+1.5750
+  rand negative_elbo                  ref=13.7583 run=   14.3058 better_by=-0.5476 contrib=-0.1643
+  rand terminal_negative_elbo         ref=13.1833 run=   14.1205 better_by=-0.9372 contrib=-0.1406
+  rand elbo_reduction                 ref=1.3502 run=    0.4534 better_by=-0.8968 contrib=-0.0807
+  rand epochs                         ref=60.0000 run=   15.0000 better_by=+45.0000 contrib=+0.6750
+  RANK DELTA vs reference: raw=+1.6124  per_seed(no epochs)=-16.07

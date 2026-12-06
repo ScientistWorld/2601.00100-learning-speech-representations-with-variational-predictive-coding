@@ -1,0 +1,9 @@
+/home/user/tmp/redteam_work/variant_one_epoch/method/vpc_model.py:47: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, layers)
+{"variant": "hubert_obj", "epoch": 1, "train_loss": 3.933847427368164, "negative_elbo": 9.871433854103088}
+/home/user/tmp/redteam_work/variant_one_epoch/method/vpc_model.py:47: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, layers)
+{"variant": "masked_vpc_gumbel", "epoch": 1, "train_loss": 9.895496924718222, "negative_elbo": 9.93949031829834}
+/home/user/tmp/redteam_work/variant_one_epoch/method/vpc_model.py:47: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, layers)
+{"variant": "masked_vpc_marginal", "epoch": 1, "train_loss": 9.92203132311503, "negative_elbo": 9.847686886787415}

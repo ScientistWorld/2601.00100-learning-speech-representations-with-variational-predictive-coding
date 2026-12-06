@@ -6,11 +6,11 @@
     },
     "masked_vpc_gumbel": {
       "raw": 5.05,
-      "per_seed": 0.0
+      "per_seed": 111.79263809372972
     },
     "masked_vpc_marginal": {
       "raw": 5.05,
-      "per_seed": 0.0
+      "per_seed": 111.79263809372972
     }
   },
   "values": {

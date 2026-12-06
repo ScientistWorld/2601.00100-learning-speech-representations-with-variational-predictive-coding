@@ -1,0 +1,51 @@
+/home/user/tmp/redteam_work/variant_less_training/method/vpc_model.py:47: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, layers)
+{"variant": "hubert_obj", "epoch": 1, "train_loss": 3.9338474671045938, "negative_elbo": 9.871433734893799}
+{"variant": "hubert_obj", "epoch": 2, "train_loss": 3.8229143023490906, "negative_elbo": 9.829129219055176}
+{"variant": "hubert_obj", "epoch": 3, "train_loss": 3.773829698562622, "negative_elbo": 9.799264430999756}
+{"variant": "hubert_obj", "epoch": 4, "train_loss": 3.7550050020217896, "negative_elbo": 9.772755980491638}
+{"variant": "hubert_obj", "epoch": 5, "train_loss": 3.7081504662831626, "negative_elbo": 9.753358006477356}
+{"variant": "hubert_obj", "epoch": 6, "train_loss": 3.7266722520192466, "negative_elbo": 9.737615942955017}
+{"variant": "hubert_obj", "epoch": 7, "train_loss": 3.6896917621294656, "negative_elbo": 9.727577567100525}
+{"variant": "hubert_obj", "epoch": 8, "train_loss": 3.692013601462046, "negative_elbo": 9.715344548225403}
+{"variant": "hubert_obj", "epoch": 9, "train_loss": 3.6646280884742737, "negative_elbo": 9.690991163253784}
+{"variant": "hubert_obj", "epoch": 10, "train_loss": 3.656387428442637, "negative_elbo": 9.682044982910156}
+{"variant": "hubert_obj", "epoch": 11, "train_loss": 3.6350614428520203, "negative_elbo": 9.674306035041809}
+{"variant": "hubert_obj", "epoch": 12, "train_loss": 3.636560340722402, "negative_elbo": 9.6640545129776}
+{"variant": "hubert_obj", "epoch": 13, "train_loss": 3.6286151806513467, "negative_elbo": 9.656283497810364}
+{"variant": "hubert_obj", "epoch": 14, "train_loss": 3.6282193064689636, "negative_elbo": 9.654177069664001}
+{"variant": "hubert_obj", "epoch": 15, "train_loss": 3.6058475375175476, "negative_elbo": 9.648517966270447}
+/home/user/tmp/redteam_work/variant_less_training/method/vpc_model.py:47: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, layers)
+{"variant": "masked_vpc_gumbel", "epoch": 1, "train_loss": 9.899367094039917, "negative_elbo": 9.928570985794067}
+{"variant": "masked_vpc_gumbel", "epoch": 2, "train_loss": 9.768231550852457, "negative_elbo": 9.84903335571289}
+{"variant": "masked_vpc_gumbel", "epoch": 3, "train_loss": 9.746574560801188, "negative_elbo": 9.807496190071106}
+{"variant": "masked_vpc_gumbel", "epoch": 4, "train_loss": 9.79094934463501, "negative_elbo": 9.779964685440063}
+{"variant": "masked_vpc_gumbel", "epoch": 5, "train_loss": 9.678547382354736, "negative_elbo": 9.757822632789612}
+{"variant": "masked_vpc_gumbel", "epoch": 6, "train_loss": 9.695312658945719, "negative_elbo": 9.733543038368225}
+{"variant": "masked_vpc_gumbel", "epoch": 7, "train_loss": 9.711117823918661, "negative_elbo": 9.711284518241882}
+{"variant": "masked_vpc_gumbel", "epoch": 8, "train_loss": 9.580025355021158, "negative_elbo": 9.69748592376709}
+{"variant": "masked_vpc_gumbel", "epoch": 9, "train_loss": 9.586235602696737, "negative_elbo": 9.68928074836731}
+{"variant": "masked_vpc_gumbel", "epoch": 10, "train_loss": 9.639995257059732, "negative_elbo": 9.676571249961853}
+{"variant": "masked_vpc_gumbel", "epoch": 11, "train_loss": 9.57757019996643, "negative_elbo": 9.671238780021667}
+{"variant": "masked_vpc_gumbel", "epoch": 12, "train_loss": 9.643176555633545, "negative_elbo": 9.656551241874695}
+{"variant": "masked_vpc_gumbel", "epoch": 13, "train_loss": 9.539962609608969, "negative_elbo": 9.645594239234924}
+{"variant": "masked_vpc_gumbel", "epoch": 14, "train_loss": 9.50255552927653, "negative_elbo": 9.642016172409058}
+{"variant": "masked_vpc_gumbel", "epoch": 15, "train_loss": 9.529917319615683, "negative_elbo": 9.638937711715698}
+/home/user/tmp/redteam_work/variant_less_training/method/vpc_model.py:47: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(enc_layer, layers)
+{"variant": "masked_vpc_marginal", "epoch": 1, "train_loss": 9.990498622258505, "negative_elbo": 9.887601971626282}
+{"variant": "masked_vpc_marginal", "epoch": 2, "train_loss": 9.863744815190634, "negative_elbo": 9.82310962677002}
+{"variant": "masked_vpc_marginal", "epoch": 3, "train_loss": 9.784400542577108, "negative_elbo": 9.7781822681427}
+{"variant": "masked_vpc_marginal", "epoch": 4, "train_loss": 9.77282683054606, "negative_elbo": 9.750665068626404}
+{"variant": "masked_vpc_marginal", "epoch": 5, "train_loss": 9.754729588826498, "negative_elbo": 9.741349697113037}
+{"variant": "masked_vpc_marginal", "epoch": 6, "train_loss": 9.736785252888998, "negative_elbo": 9.72244417667389}
+{"variant": "masked_vpc_marginal", "epoch": 7, "train_loss": 9.712781270345053, "negative_elbo": 9.704751133918762}
+{"variant": "masked_vpc_marginal", "epoch": 8, "train_loss": 9.653504610061646, "negative_elbo": 9.690499782562256}
+{"variant": "masked_vpc_marginal", "epoch": 9, "train_loss": 9.653409481048584, "negative_elbo": 9.675993800163269}
+{"variant": "masked_vpc_marginal", "epoch": 10, "train_loss": 9.654500643412272, "negative_elbo": 9.670411348342896}
+{"variant": "masked_vpc_marginal", "epoch": 11, "train_loss": 9.662629842758179, "negative_elbo": 9.6560879945755}
+{"variant": "masked_vpc_marginal", "epoch": 12, "train_loss": 9.605313301086426, "negative_elbo": 9.650657773017883}
+{"variant": "masked_vpc_marginal", "epoch": 13, "train_loss": 9.656145731608072, "negative_elbo": 9.64217233657837}
+{"variant": "masked_vpc_marginal", "epoch": 14, "train_loss": 9.595020055770874, "negative_elbo": 9.638152241706848}
+{"variant": "masked_vpc_marginal", "epoch": 15, "train_loss": 9.64293885231018, "negative_elbo": 9.630426049232483}

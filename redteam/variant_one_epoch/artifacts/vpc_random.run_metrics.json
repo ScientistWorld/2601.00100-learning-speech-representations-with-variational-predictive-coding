@@ -1,0 +1,27 @@
+{
+  "dataset": "dev-clean",
+  "variants": {
+    "masked_vpc_gumbel": {
+      "variant": "masked_vpc_gumbel",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 14.641031503677368,
+          "negative_elbo": 14.633517503738403
+        }
+      ],
+      "final_negative_elbo": 14.633517503738403
+    },
+    "masked_vpc_marginal": {
+      "variant": "masked_vpc_marginal",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 14.659409284591675,
+          "negative_elbo": 14.65476107597351
+        }
+      ],
+      "final_negative_elbo": 14.65476107597351
+    }
+  }
+}

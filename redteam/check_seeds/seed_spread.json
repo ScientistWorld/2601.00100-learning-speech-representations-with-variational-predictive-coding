@@ -1,0 +1,15 @@
+{
+  "pretraining_objective_scaled_librispeech": {
+    "negative_elbo": 0.013718604145579301,
+    "terminal_negative_elbo": 0.019925913899273555,
+    "elbo_reduction": 0.028532272480388383,
+    "epochs": 0.0,
+    "elbo_improvement_vs_reference": 0.010222937752697144
+  },
+  "pretraining_objective_random_init_scaled_librispeech": {
+    "negative_elbo": 0.6035461975635465,
+    "terminal_negative_elbo": 0.5514752829373705,
+    "elbo_reduction": 0.10764369094168445,
+    "epochs": 0.0
+  }
+}

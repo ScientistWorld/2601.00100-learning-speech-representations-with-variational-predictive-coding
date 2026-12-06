@@ -1,0 +1,38 @@
+{
+  "dataset": "dev-clean",
+  "variants": {
+    "hubert_obj": {
+      "variant": "hubert_obj",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 3.933847427368164,
+          "negative_elbo": 9.871433854103088
+        }
+      ],
+      "final_negative_elbo": 9.871433854103088
+    },
+    "masked_vpc_gumbel": {
+      "variant": "masked_vpc_gumbel",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 9.895496924718222,
+          "negative_elbo": 9.93949031829834
+        }
+      ],
+      "final_negative_elbo": 9.93949031829834
+    },
+    "masked_vpc_marginal": {
+      "variant": "masked_vpc_marginal",
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 9.92203132311503,
+          "negative_elbo": 9.847686886787415
+        }
+      ],
+      "final_negative_elbo": 9.847686886787415
+    }
+  }
+}

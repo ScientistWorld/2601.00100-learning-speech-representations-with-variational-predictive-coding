@@ -1,0 +1,14 @@
+[redteam] sandbox for variant_more_epochs at /home/user/tmp/redteam_work/variant_more_epochs
+[redteam] hidden test rc=0 for variant_more_epochs
+  RANK DELTA vs reference: raw=-2.3920  per_seed(no epochs)=+16.09
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.4454 better_by=+0.1073 contrib=+0.0751
+  core terminal_negative_elbo         ref=9.3945 run=    9.2244 better_by=+0.1700 contrib=+0.0595
+  core elbo_reduction                 ref=0.4212 run=    0.6057 better_by=+0.1845 contrib=+0.0388
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0388 better_by=-0.0038 contrib=-0.0013
+  core epochs                         ref=60.0000 run=  120.0000 better_by=-60.0000 contrib=-2.1000
+  rand negative_elbo                  ref=13.7583 run=   13.2524 better_by=+0.5059 contrib=+0.1518
+  rand terminal_negative_elbo         ref=13.1833 run=   12.3280 better_by=+0.8553 contrib=+0.1283
+  rand elbo_reduction                 ref=1.3502 run=    2.1841 better_by=+0.8339 contrib=+0.0751
+  rand epochs                         ref=60.0000 run=  120.0000 better_by=-60.0000 contrib=-0.9000
+  RANK DELTA vs reference: raw=-2.4728  per_seed(no epochs)=+10.87

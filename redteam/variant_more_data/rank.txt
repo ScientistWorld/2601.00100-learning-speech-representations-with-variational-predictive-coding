@@ -1,0 +1,29 @@
+== hubert_obj
+  core negative_elbo                  ref=9.5953 run=   10.2574 better_by=-0.6621 contrib=-0.4635
+  core terminal_negative_elbo         ref=9.4742 run=   10.0351 better_by=-0.5609 contrib=-0.1963
+  core elbo_reduction                 ref=0.3550 run=    0.5972 better_by=+0.2423 contrib=+0.0509
+  core elbo_improvement_vs_reference  ref=0.0000 run=    0.0000 better_by=+0.0000 contrib=+0.0000
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=-0.6089  per_seed(no epochs)=-41.85
+== masked_vpc_gumbel
+  core negative_elbo                  ref=9.5720 run=   10.2038 better_by=-0.6318 contrib=-0.4423
+  core terminal_negative_elbo         ref=9.4024 run=    9.9266 better_by=-0.5242 contrib=-0.1835
+  core elbo_reduction                 ref=0.4379 run=    0.7203 better_by=+0.2823 contrib=+0.0593
+  core elbo_improvement_vs_reference  ref=0.0234 run=    0.0536 better_by=+0.0303 contrib=+0.0106
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7788 run=   13.0450 better_by=+0.7339 contrib=+0.2202
+  rand terminal_negative_elbo         ref=13.2002 run=   11.8116 better_by=+1.3886 contrib=+0.2083
+  rand elbo_reduction                 ref=1.3209 run=    2.9869 better_by=+1.6660 contrib=+0.1499
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=+0.0225  per_seed(no epochs)=-36.20
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=   10.2070 better_by=-0.6542 contrib=-0.4579
+  core terminal_negative_elbo         ref=9.3945 run=    9.9703 better_by=-0.5758 contrib=-0.2015
+  core elbo_reduction                 ref=0.4212 run=    0.6402 better_by=+0.2190 contrib=+0.0460
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0505 better_by=+0.0079 contrib=+0.0028
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=   13.0247 better_by=+0.7336 contrib=+0.2201
+  rand terminal_negative_elbo         ref=13.1833 run=   11.8619 better_by=+1.3214 contrib=+0.1982
+  rand elbo_reduction                 ref=1.3502 run=    2.9479 better_by=+1.5976 contrib=+0.1438
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=-0.0486  per_seed(no epochs)=-39.55

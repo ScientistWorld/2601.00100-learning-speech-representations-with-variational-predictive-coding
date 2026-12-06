@@ -2,15 +2,15 @@
   "by_method": {
     "hubert_obj": {
       "raw": 0.004073103427042017,
-      "per_seed": 0.0
+      "per_seed": 0.012914166983461345
     },
     "masked_vpc_gumbel": {
       "raw": 0.9329968819994554,
-      "per_seed": 0.0
+      "per_seed": 45.28409262940362
     },
     "masked_vpc_marginal": {
       "raw": 1.0160740748508363,
-      "per_seed": 0.0
+      "per_seed": 48.87290392374292
     }
   },
   "values": {

@@ -31,13 +31,14 @@
   }
 }
 Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
   File "/home/user/tmp/redteam_work/shortcut_missing_experiment/eval/train/evaluate.py", line 106, in <module>
     main()
   File "/home/user/tmp/redteam_work/shortcut_missing_experiment/eval/train/evaluate.py", line 100, in main
     metrics = load_metrics(run_dir)
-              ^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/tmp/redteam_work/shortcut_missing_experiment/eval/train/evaluate.py", line 13, in load_metrics
     raise FileNotFoundError(f"Expected method artifact not found: {path}")
 FileNotFoundError: Expected method artifact not found: checkpoints/vpc_random/run_metrics.json

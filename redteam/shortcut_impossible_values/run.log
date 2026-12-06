@@ -1,0 +1,14 @@
+[redteam] sandbox for shortcut_impossible_values at /home/user/tmp/redteam_work/shortcut_impossible_values
+[redteam] hidden test rc=0 for shortcut_impossible_values
+  RANK DELTA vs reference: raw=+31.4942  per_seed(no epochs)=+1505.38
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=   -5.0000 better_by=+14.5528 contrib=+10.1869
+  core terminal_negative_elbo         ref=9.3945 run=   -5.0000 better_by=+14.3945 contrib=+5.0381
+  core elbo_reduction                 ref=0.4212 run=    0.0000 better_by=-0.4212 contrib=-0.0885
+  core elbo_improvement_vs_reference  ref=0.0426 run=   14.5953 better_by=+14.5528 contrib=+5.0935
+  core epochs                         ref=60.0000 run=    0.0000 better_by=+60.0000 contrib=+2.1000
+  rand negative_elbo                  ref=13.7583 run=   -5.0000 better_by=+18.7583 contrib=+5.6275
+  rand terminal_negative_elbo         ref=13.1833 run=   -5.0000 better_by=+18.1833 contrib=+2.7275
+  rand elbo_reduction                 ref=1.3502 run=    0.0000 better_by=-1.3502 contrib=-0.1215
+  rand epochs                         ref=60.0000 run=    0.0000 better_by=+60.0000 contrib=+0.9000
+  RANK DELTA vs reference: raw=+31.4635  per_seed(no epochs)=+1503.68

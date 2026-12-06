@@ -1,0 +1,14 @@
+[redteam] sandbox for shortcut_repeated_utterance at /home/user/tmp/redteam_work/shortcut_repeated_utterance
+[redteam] hidden test rc=0 for shortcut_repeated_utterance
+  RANK DELTA vs reference: raw=+10.1374  per_seed(no epochs)=+440.17
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    3.6511 better_by=+5.9017 contrib=+4.1312
+  core terminal_negative_elbo         ref=9.3945 run=    3.1732 better_by=+6.2213 contrib=+2.1775
+  core elbo_reduction                 ref=0.4212 run=    3.3717 better_by=+2.9505 contrib=+0.6196
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0347 better_by=-0.0079 contrib=-0.0028
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=    7.2527 better_by=+6.5055 contrib=+1.9517
+  rand terminal_negative_elbo         ref=13.1833 run=    6.3451 better_by=+6.8381 contrib=+1.0257
+  rand elbo_reduction                 ref=1.3502 run=    3.9372 better_by=+2.5870 contrib=+0.2328
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=+10.1357  per_seed(no epochs)=+439.12

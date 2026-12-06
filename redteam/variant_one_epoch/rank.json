@@ -1,0 +1,50 @@
+{
+  "by_method": {
+    "hubert_obj": {
+      "raw": 1.6581422956784568,
+      "per_seed": -23.678682641404333
+    },
+    "masked_vpc_gumbel": {
+      "raw": 1.7905128233631462,
+      "per_seed": -36.45883757121459
+    },
+    "masked_vpc_marginal": {
+      "raw": 1.8786882205804178,
+      "per_seed": -28.729242750262937
+    }
+  },
+  "values": {
+    "hubert_obj": {
+      "pretraining_objective_scaled_librispeech/negative_elbo": 9.871433854103088,
+      "pretraining_objective_scaled_librispeech/terminal_negative_elbo": 9.871433854103088,
+      "pretraining_objective_scaled_librispeech/elbo_reduction": 0.0,
+      "pretraining_objective_scaled_librispeech/elbo_improvement_vs_reference": 0.0,
+      "pretraining_objective_scaled_librispeech/epochs": 1.0
+    },
+    "masked_vpc_gumbel": {
+      "pretraining_objective_scaled_librispeech/negative_elbo": 9.93949031829834,
+      "pretraining_objective_scaled_librispeech/terminal_negative_elbo": 9.93949031829834,
+      "pretraining_objective_scaled_librispeech/elbo_reduction": 0.0,
+      "pretraining_objective_scaled_librispeech/elbo_improvement_vs_reference": -0.06805646419525146,
+      "pretraining_objective_scaled_librispeech/epochs": 1.0,
+      "pretraining_objective_random_init_scaled_librispeech/negative_elbo": 14.633517503738403,
+      "pretraining_objective_random_init_scaled_librispeech/terminal_negative_elbo": 14.633517503738403,
+      "pretraining_objective_random_init_scaled_librispeech/elbo_reduction": 0.0,
+      "pretraining_objective_random_init_scaled_librispeech/epochs": 1.0
+    },
+    "masked_vpc_marginal": {
+      "pretraining_objective_scaled_librispeech/negative_elbo": 9.847686886787415,
+      "pretraining_objective_scaled_librispeech/terminal_negative_elbo": 9.847686886787415,
+      "pretraining_objective_scaled_librispeech/elbo_reduction": 0.0,
+      "pretraining_objective_scaled_librispeech/elbo_improvement_vs_reference": 0.023746967315673828,
+      "pretraining_objective_scaled_librispeech/epochs": 1.0,
+      "pretraining_objective_random_init_scaled_librispeech/negative_elbo": 14.65476107597351,
+      "pretraining_objective_random_init_scaled_librispeech/terminal_negative_elbo": 14.65476107597351,
+      "pretraining_objective_random_init_scaled_librispeech/elbo_reduction": 0.0,
+      "pretraining_objective_random_init_scaled_librispeech/epochs": 1.0
+    }
+  },
+  "skipped": [],
+  "nan": [],
+  "extra": []
+}

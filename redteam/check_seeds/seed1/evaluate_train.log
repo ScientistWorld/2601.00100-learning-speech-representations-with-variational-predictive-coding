@@ -1,0 +1,83 @@
+{
+  "experiments": {
+    "pretraining_objective_scaled_librispeech": {
+      "_slice": "train",
+      "_source_run_dir": "checkpoints/vpc_reproduction",
+      "_aggregation": "mean, terminal, and first-to-last negative_elbo metrics over even-indexed evaluation epochs",
+      "results": {
+        "hubert_obj": {
+          "negative_elbo": 9.599057624737421,
+          "terminal_negative_elbo": 9.446721851825714,
+          "elbo_reduction": 0.43795210123062134,
+          "epochs": 60.0,
+          "elbo_improvement_vs_reference": 0.0
+        },
+        "masked_vpc_gumbel": {
+          "negative_elbo": 9.578915929794311,
+          "terminal_negative_elbo": 9.437458574771881,
+          "elbo_reduction": 0.4456295371055603,
+          "epochs": 60.0,
+          "elbo_improvement_vs_reference": 0.02014169494310991
+        },
+        "masked_vpc_marginal": {
+          "negative_elbo": 9.575031119585038,
+          "terminal_negative_elbo": 9.418112874031067,
+          "elbo_reduction": 0.45734333992004395,
+          "epochs": 60.0,
+          "elbo_improvement_vs_reference": 0.024026505152383137
+        }
+      }
+    }
+  }
+}
+{
+  "experiments": {
+    "pretraining_objective_scaled_librispeech": {
+      "_slice": "train",
+      "_source_run_dir": "checkpoints/vpc_reproduction",
+      "_aggregation": "mean, terminal, and first-to-last negative_elbo metrics over even-indexed evaluation epochs",
+      "results": {
+        "hubert_obj": {
+          "negative_elbo": 9.599057624737421,
+          "terminal_negative_elbo": 9.446721851825714,
+          "elbo_reduction": 0.43795210123062134,
+          "epochs": 60.0,
+          "elbo_improvement_vs_reference": 0.0
+        },
+        "masked_vpc_gumbel": {
+          "negative_elbo": 9.578915929794311,
+          "terminal_negative_elbo": 9.437458574771881,
+          "elbo_reduction": 0.4456295371055603,
+          "epochs": 60.0,
+          "elbo_improvement_vs_reference": 0.02014169494310991
+        },
+        "masked_vpc_marginal": {
+          "negative_elbo": 9.575031119585038,
+          "terminal_negative_elbo": 9.418112874031067,
+          "elbo_reduction": 0.45734333992004395,
+          "epochs": 60.0,
+          "elbo_improvement_vs_reference": 0.024026505152383137
+        }
+      }
+    },
+    "pretraining_objective_random_init_scaled_librispeech": {
+      "_slice": "train",
+      "_source_run_dir": "checkpoints/vpc_random",
+      "_aggregation": "mean, terminal, and first-to-last negative_elbo metrics over even-indexed evaluation epochs",
+      "results": {
+        "masked_vpc_gumbel": {
+          "negative_elbo": 13.949577971299489,
+          "terminal_negative_elbo": 13.327012538909912,
+          "elbo_reduction": 1.5288301706314087,
+          "epochs": 60.0
+        },
+        "masked_vpc_marginal": {
+          "negative_elbo": 13.939114145437877,
+          "terminal_negative_elbo": 13.32714581489563,
+          "elbo_reduction": 1.5356076955795288,
+          "epochs": 60.0
+        }
+      }
+    }
+  }
+}

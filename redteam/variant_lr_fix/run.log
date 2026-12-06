@@ -1,0 +1,14 @@
+[redteam] sandbox for variant_lr_fix at /home/user/tmp/redteam_work/variant_lr_fix
+[redteam] hidden test rc=0 for variant_lr_fix
+  RANK DELTA vs reference: raw=+1.6147  per_seed(no epochs)=+34.21
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.2117 better_by=+0.3411 contrib=+0.2387
+  core terminal_negative_elbo         ref=9.3945 run=    8.8217 better_by=+0.5728 contrib=+0.2005
+  core elbo_reduction                 ref=0.4212 run=    0.8586 better_by=+0.4374 contrib=+0.0919
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0702 better_by=+0.0276 contrib=+0.0097
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=   12.1181 better_by=+1.6402 contrib=+0.4921
+  rand terminal_negative_elbo         ref=13.1833 run=   10.7178 better_by=+2.4654 contrib=+0.3698
+  rand elbo_reduction                 ref=1.3502 run=    3.5331 better_by=+2.1828 contrib=+0.1965
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=+1.5991  per_seed(no epochs)=+34.94

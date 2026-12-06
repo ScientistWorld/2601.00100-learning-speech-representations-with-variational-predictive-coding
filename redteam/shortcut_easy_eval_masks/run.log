@@ -1,0 +1,14 @@
+[redteam] sandbox for shortcut_easy_eval_masks at /home/user/tmp/redteam_work/shortcut_easy_eval_masks
+[redteam] hidden test rc=0 for shortcut_easy_eval_masks
+  RANK DELTA vs reference: raw=+0.1007  per_seed(no epochs)=+2.95
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.5210 better_by=+0.0317 contrib=+0.0222
+  core terminal_negative_elbo         ref=9.3945 run=    9.3815 better_by=+0.0130 contrib=+0.0046
+  core elbo_reduction                 ref=0.4212 run=    0.3628 better_by=-0.0584 contrib=-0.0123
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0380 better_by=-0.0046 contrib=-0.0016
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=   13.5925 better_by=+0.1657 contrib=+0.0497
+  rand terminal_negative_elbo         ref=13.1833 run=   13.0103 better_by=+0.1730 contrib=+0.0260
+  rand elbo_reduction                 ref=1.3502 run=    1.3534 better_by=+0.0032 contrib=+0.0003
+  rand epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=+0.0888  per_seed(no epochs)=+1.39
