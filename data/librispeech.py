@@ -65,6 +65,32 @@ def write_manifest(
             f.write(json.dumps(utt.__dict__) + "\n")
 
 
+def write_per_speaker_manifest(
+    root: str | Path,
+    output: str | Path,
+    split: str,
+    per_speaker: int,
+    seed: int = 0,
+) -> None:
+    """Write a manifest with `per_speaker` utterances drawn from every speaker of a split."""
+    import random
+
+    by_speaker: dict[str, list[Utterance]] = {}
+    for utt in find_librispeech_utterances(root, split):
+        by_speaker.setdefault(utt.speaker, []).append(utt)
+    rng = random.Random(seed)
+    chosen: list[Utterance] = []
+    for speaker in sorted(by_speaker, key=int):
+        utts = sorted(by_speaker[speaker], key=lambda u: u.utterance_id)
+        pick = rng.sample(utts, min(per_speaker, len(utts)))
+        chosen.extend(sorted(pick, key=lambda u: u.utterance_id))
+    out = Path(output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w") as f:
+        for utt in chosen:
+            f.write(json.dumps(utt.__dict__) + "\n")
+
+
 def read_manifest(path: str | Path) -> list[Utterance]:
     utterances: list[Utterance] = []
     with Path(path).open() as f:

@@ -30,6 +30,12 @@ checkpoints/
 data/downloads/
 !data/downloads/.gitkeep
 
+# Hidden-test downloads (test-clean audio + alignments), fetched by scripts/download.sh
+eval/test/downloads/
+eval/train/downloads/
+# Hardening job work dirs (exports, training state); summaries are committed
+hardening/work/
+
 # Container artifacts (multi-GB)
 environment/container.sif
 environment/container.squashfs
