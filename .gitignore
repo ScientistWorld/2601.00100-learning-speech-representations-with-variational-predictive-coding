@@ -237,3 +237,4 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+.wget-hsts
