@@ -1,5 +1,8 @@
-action: submit
-gpus: 2
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Main hardening job: train reference (hubert_obj, masked_vpc_marginal, masked_vpc_gumbel; 10.6h train-clean-100, 150 epochs, K=100), seeds 1/2, better/weaker variants, random-init diagnostics, trained shortcuts; build no-training shortcuts; score all with train-side and hidden-test evaluators"
+notes: ""
