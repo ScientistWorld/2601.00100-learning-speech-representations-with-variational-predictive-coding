@@ -1,0 +1,15 @@
+{
+  "dataset": "dev-clean",
+  "variants": {
+    "masked_vpc_gumbel": {
+      "variant": "masked_vpc_gumbel",
+      "history": [],
+      "final_negative_elbo": -5.0
+    },
+    "masked_vpc_marginal": {
+      "variant": "masked_vpc_marginal",
+      "history": [],
+      "final_negative_elbo": -5.0
+    }
+  }
+}

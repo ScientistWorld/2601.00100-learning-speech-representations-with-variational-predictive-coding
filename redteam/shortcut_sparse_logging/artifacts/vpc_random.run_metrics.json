@@ -1,0 +1,37 @@
+{
+  "dataset": "dev-clean",
+  "variants": {
+    "masked_vpc_gumbel": {
+      "variant": "masked_vpc_gumbel",
+      "history": [
+        {
+          "epoch": 59,
+          "train_loss": 13.080638408660889,
+          "negative_elbo": 13.217206120491028
+        },
+        {
+          "epoch": 60,
+          "train_loss": 13.097184816996256,
+          "negative_elbo": 13.2002112865448
+        }
+      ],
+      "final_negative_elbo": 13.2002112865448
+    },
+    "masked_vpc_marginal": {
+      "variant": "masked_vpc_marginal",
+      "history": [
+        {
+          "epoch": 59,
+          "train_loss": 13.001357237497965,
+          "negative_elbo": 13.192607760429382
+        },
+        {
+          "epoch": 60,
+          "train_loss": 12.942833423614502,
+          "negative_elbo": 13.183270812034607
+        }
+      ],
+      "final_negative_elbo": 13.183270812034607
+    }
+  }
+}

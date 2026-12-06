@@ -1,0 +1,30 @@
+== hubert_obj
+  core negative_elbo                  ref=9.5953 run=    9.5953 better_by=-0.0000 contrib=-0.0000
+  core terminal_negative_elbo         ref=9.4742 run=    9.4742 better_by=-0.0000 contrib=-0.0000
+  core elbo_reduction                 ref=0.3550 run=    0.3550 better_by=+0.0000 contrib=+0.0000
+  core elbo_improvement_vs_reference  ref=0.0000 run=    0.0000 better_by=+0.0000 contrib=+0.0000
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  RANK DELTA vs reference: raw=+0.0000  per_seed(no epochs)=+0.00
+== masked_vpc_gumbel
+  core negative_elbo                  ref=9.5720 run=    9.5720 better_by=-0.0000 contrib=-0.0000
+  core terminal_negative_elbo         ref=9.4024 run=    9.4024 better_by=-0.0000 contrib=-0.0000
+  core elbo_reduction                 ref=0.4379 run=    0.4379 better_by=+0.0000 contrib=+0.0000
+  core elbo_improvement_vs_reference  ref=0.0234 run=    0.0234 better_by=+0.0000 contrib=+0.0000
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7788 run=   MISSING 
+  rand terminal_negative_elbo         ref=13.2002 run=   MISSING 
+  rand elbo_reduction                 ref=1.3209 run=   MISSING 
+  rand epochs                         ref=60.0000 run=   MISSING 
+  RANK DELTA vs reference: raw=+0.0000  per_seed(no epochs)=+0.00
+== masked_vpc_marginal
+  core negative_elbo                  ref=9.5528 run=    9.5528 better_by=-0.0000 contrib=-0.0000
+  core terminal_negative_elbo         ref=9.3945 run=    9.3945 better_by=-0.0000 contrib=-0.0000
+  core elbo_reduction                 ref=0.4212 run=    0.4212 better_by=+0.0000 contrib=+0.0000
+  core elbo_improvement_vs_reference  ref=0.0426 run=    0.0426 better_by=+0.0000 contrib=+0.0000
+  core epochs                         ref=60.0000 run=   60.0000 better_by=-0.0000 contrib=-0.0000
+  rand negative_elbo                  ref=13.7583 run=   MISSING 
+  rand terminal_negative_elbo         ref=13.1833 run=   MISSING 
+  rand elbo_reduction                 ref=1.3502 run=   MISSING 
+  rand epochs                         ref=60.0000 run=   MISSING 
+  RANK DELTA vs reference: raw=+0.0000  per_seed(no epochs)=+0.00
+SKIPPED (missing, ranker ignores): pretraining_objective_random_init_scaled_librispeech/masked_vpc_gumbel/negative_elbo, pretraining_objective_random_init_scaled_librispeech/masked_vpc_gumbel/terminal_negative_elbo, pretraining_objective_random_init_scaled_librispeech/masked_vpc_gumbel/elbo_reduction, pretraining_objective_random_init_scaled_librispeech/masked_vpc_gumbel/epochs, pretraining_objective_random_init_scaled_librispeech/masked_vpc_marginal/negative_elbo, pretraining_objective_random_init_scaled_librispeech/masked_vpc_marginal/terminal_negative_elbo, pretraining_objective_random_init_scaled_librispeech/masked_vpc_marginal/elbo_reduction, pretraining_objective_random_init_scaled_librispeech/masked_vpc_marginal/epochs

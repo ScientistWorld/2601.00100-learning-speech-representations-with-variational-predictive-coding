@@ -1,0 +1,53 @@
+{
+  "dataset": "dev-clean",
+  "variants": {
+    "hubert_obj": {
+      "variant": "hubert_obj",
+      "history": [
+        {
+          "epoch": 59,
+          "train_loss": 3.421100457509359,
+          "negative_elbo": 9.48300290107727
+        },
+        {
+          "epoch": 60,
+          "train_loss": 3.3972527980804443,
+          "negative_elbo": 9.474153101444244
+        }
+      ],
+      "final_negative_elbo": 9.474153101444244
+    },
+    "masked_vpc_gumbel": {
+      "variant": "masked_vpc_gumbel",
+      "history": [
+        {
+          "epoch": 59,
+          "train_loss": 9.298331101735434,
+          "negative_elbo": 9.40666252374649
+        },
+        {
+          "epoch": 60,
+          "train_loss": 9.342550357182821,
+          "negative_elbo": 9.402425825595856
+        }
+      ],
+      "final_negative_elbo": 9.402425825595856
+    },
+    "masked_vpc_marginal": {
+      "variant": "masked_vpc_marginal",
+      "history": [
+        {
+          "epoch": 59,
+          "train_loss": 9.33129652341207,
+          "negative_elbo": 9.397979080677032
+        },
+        {
+          "epoch": 60,
+          "train_loss": 9.370766321818033,
+          "negative_elbo": 9.394467234611511
+        }
+      ],
+      "final_negative_elbo": 9.394467234611511
+    }
+  }
+}
