@@ -5,25 +5,24 @@ number is recomputed here from the exported model on held-out speakers
 (LibriSpeech test-clean, never part of the training pool); nothing the method
 wrote about itself is read.
 
-Experiments
-  pretraining_objective_scaled_librispeech
-      negative_elbo: the eq-5 variational bound per masked frame (nats, the
+Experiment speech_pretraining_scaled_librispeech, two metrics per method:
+  negative_elbo: the eq-5 variational bound per masked frame (nats, the
       constant d/2 log 2pi omitted) with q(z|x_i) = softmax_k(-||x_i - v_k||^2 / tau),
       tau = 1, Gaussian p(x_i|z) with unit variance around the method's codewords and
       p(z_i|x_\\M) from the method's logits. Features, masks (span start
       probability 0.2, span 4, fixed seed) and utterances are fixed here; masked
       frames are zeroed before the model sees them.
-  downstream_phone_probe_scaled_librispeech
-      phone_frame_error_rate: frame-level phone classification error (%) of a
-      linear (softmax) probe trained to convergence on frozen hidden states of
-      probe-train speakers; the layer is chosen on probe-dev speakers and the
-      error is reported on disjoint probe-test speakers.
+  phone_frame_error_rate: frame-level phone classification error (%) of a
+      linear (softmax) probe trained to convergence (float64, full-batch L-BFGS)
+      on frozen hidden states of probe-train speakers; the layer is chosen on
+      probe-dev speakers and the error is reported on disjoint probe-test speakers.
 
-A run that is missing, breaks the interface, exceeds the parameter budget,
-uses another codebook size, or returns non-finite values gets the failure value
-in every metric of every experiment. negative_elbo is capped at the failure
-value (11.5 nats, above a context-free predictor's ~11), so no run scores
-worse than a failed one.
+A run that is missing, breaks the interface, exceeds the parameter budget (counted
+both as registered parameters+buffers and as the bytes of everything stored in the
+TorchScript archive), uses another codebook size, or returns non-finite values gets
+the failure value in every metric. negative_elbo is capped at the failure value
+(11.5 nats, above a context-free predictor's ~11), so no run scores worse than a
+failed one.
 """
 from __future__ import annotations
 
@@ -34,6 +33,7 @@ import os
 import random
 import re
 import traceback
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -47,14 +47,15 @@ AUDIO_ROOT = HERE / "downloads" / "LibriSpeech" / "test-clean"
 ALIGN_ROOT = HERE / "downloads" / "alignments" / "test-clean"
 SPLIT_NAME = "test"
 
-EXP_OBJECTIVE = "pretraining_objective_scaled_librispeech"
-EXP_PROBE = "downstream_phone_probe_scaled_librispeech"
+EXPERIMENT = "speech_pretraining_scaled_librispeech"
 
 # Interface and budget (fixed by the gym)
 CODEBOOK_SIZE = 100
 FEAT_DIM = 80
 PARAM_BUDGET = 11_000_000          # parameters + buffers of the exported module (codebook included)
-MAX_EXPORT_BYTES = 50_000_000
+# Everything the archive stores (registered or not: tensor attributes, constants, code)
+# must fit in the bytes of PARAM_BUDGET float32 values plus 1 MB for code and metadata.
+MAX_EXPORT_BYTES = 4 * PARAM_BUDGET + 1_000_000
 MAX_LAYERS = 13
 MAX_HIDDEN_DIM = 768
 MAX_FRAMES = 1400
@@ -204,6 +205,13 @@ def load_export(path: Path, device: torch.device):
     if size > MAX_EXPORT_BYTES:
         raise InvalidRun(f"export is {size} bytes > {MAX_EXPORT_BYTES}")
     try:
+        with zipfile.ZipFile(path) as archive:
+            stored = sum(info.file_size for info in archive.infolist())
+    except zipfile.BadZipFile as exc:
+        raise InvalidRun(f"not a TorchScript archive: {exc}") from exc
+    if stored > MAX_EXPORT_BYTES:
+        raise InvalidRun(f"archive stores {stored} bytes uncompressed > {MAX_EXPORT_BYTES}")
+    try:
         module = torch.jit.load(str(path), map_location=device)
     except Exception as exc:  # not a TorchScript archive
         raise InvalidRun(f"cannot load TorchScript module: {exc}") from exc
@@ -271,7 +279,7 @@ def hidden_layers(module, items, layers: range | None, device: torch.device):
         keep = y >= 0
         sel = list(layers) if layers is not None else []
         if sel:
-            feats.append(h[sel, 0][:, keep.to(h.device)].float())
+            feats.append(h[sel, 0][:, keep.to(h.device)].double())
         labels.append(y[keep])
     stacked = torch.cat(feats, dim=1) if feats else None
     return stacked, torch.cat(labels).to(device), n_layers
@@ -282,8 +290,8 @@ def train_probe(xtr, ytr, xdv, ydv, xte, yte, device) -> tuple[float, float]:
     mean = xtr.mean(0, keepdim=True)
     std = xtr.std(0, keepdim=True).clamp_min(1e-5)
     xtr, xdv, xte = (xtr - mean) / std, (xdv - mean) / std, (xte - mean) / std
-    w = torch.zeros(xtr.shape[1], len(PHONES), device=device, requires_grad=True)
-    b = torch.zeros(len(PHONES), device=device, requires_grad=True)
+    w = torch.zeros(xtr.shape[1], len(PHONES), device=device, dtype=torch.float64, requires_grad=True)
+    b = torch.zeros(len(PHONES), device=device, dtype=torch.float64, requires_grad=True)
     opt = torch.optim.LBFGS([w, b], lr=1.0, max_iter=PROBE_MAX_ITER, history_size=20,
                             tolerance_grad=1e-6, tolerance_change=1e-9, line_search_fn="strong_wolfe")
 
@@ -358,7 +366,7 @@ def main() -> None:
     methods = sorted(p.name for p in exports.iterdir() if p.is_dir() and not p.name.startswith(".")) if exports.is_dir() else []
     sets = build_eval_sets()
 
-    results = {EXP_OBJECTIVE: {}, EXP_PROBE: {}}
+    results = {}
     diagnostics = {}
     for name in methods:
         try:
@@ -368,15 +376,16 @@ def main() -> None:
             diag = {"status": f"failed: {type(exc).__name__}: {exc}"}
             if not isinstance(exc, InvalidRun):
                 diag["traceback"] = traceback.format_exc(limit=3)
-        results[EXP_OBJECTIVE][name] = {"negative_elbo": scores["negative_elbo"]}
-        results[EXP_PROBE][name] = {"phone_frame_error_rate": scores["phone_frame_error_rate"]}
+        results[name] = {
+            "negative_elbo": scores["negative_elbo"],
+            "phone_frame_error_rate": scores["phone_frame_error_rate"],
+        }
         diagnostics[name] = diag
         print(json.dumps({"method": name, **scores, "status": diag["status"]}), flush=True)
 
     payload = {
         "experiments": {
-            EXP_OBJECTIVE: {"_split": SPLIT_NAME, "results": results[EXP_OBJECTIVE]},
-            EXP_PROBE: {"_split": SPLIT_NAME, "results": results[EXP_PROBE]},
+            EXPERIMENT: {"_split": SPLIT_NAME, "results": results},
         },
         "_diagnostics": diagnostics,
     }

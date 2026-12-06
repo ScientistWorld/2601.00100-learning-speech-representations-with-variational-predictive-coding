@@ -1,49 +1,107 @@
 {
   "experiments": {
-    "pretraining_objective_scaled_librispeech": {
-      "_source_run_dir": "checkpoints/vpc_reproduction",
-      "_aggregation": "mean, terminal, and first-to-last negative_elbo over all recorded evaluation epochs",
+    "speech_pretraining_scaled_librispeech": {
+      "_split": "train",
       "results": {
         "hubert_obj": {
-          "negative_elbo": 9.599277591705322,
-          "terminal_negative_elbo": 9.474153101444244,
-          "elbo_reduction": 0.3972805142402649,
-          "epochs": 60.0,
-          "elbo_improvement_vs_reference": 0.0
+          "negative_elbo": 9.533993976749233,
+          "phone_frame_error_rate": 43.197640776634216
         },
         "masked_vpc_gumbel": {
-          "negative_elbo": 9.576956014831861,
-          "terminal_negative_elbo": 9.402425825595856,
-          "elbo_reduction": 0.5324451327323914,
-          "epochs": 60.0,
-          "elbo_improvement_vs_reference": 0.022321576873460813
+          "negative_elbo": 9.328122703030228,
+          "phone_frame_error_rate": 42.311686277389526
         },
         "masked_vpc_marginal": {
-          "negative_elbo": 9.557637135187784,
-          "terminal_negative_elbo": 9.394467234611511,
-          "elbo_reduction": 0.4796077013015747,
-          "epochs": 60.0,
-          "elbo_improvement_vs_reference": 0.04164045651753767
+          "negative_elbo": 9.323149618109035,
+          "phone_frame_error_rate": 41.94473922252655
         }
       }
+    }
+  },
+  "_diagnostics": {
+    "hubert_obj": {
+      "status": "ok",
+      "parameters": 10725136,
+      "cross_entropy": 2.845112402314375,
+      "distortion": 7.124540760464848,
+      "neg_entropy": -0.4356591860299904,
+      "masked_frames": 178743,
+      "phone_frame_error_rate": 43.197640776634216,
+      "best_layer": 4,
+      "layer_dev_error": [
+        60.168588161468506,
+        51.296329498291016,
+        45.198461413383484,
+        43.70589256286621,
+        43.50675642490387,
+        44.40964162349701,
+        45.221659541130066
+      ],
+      "layer_test_error": [
+        58.28335881233215,
+        49.86611604690552,
+        44.338807463645935,
+        43.173179030418396,
+        43.197640776634216,
+        43.70541274547577,
+        44.27269101142883
+      ]
     },
-    "pretraining_objective_random_init_scaled_librispeech": {
-      "_source_run_dir": "checkpoints/vpc_random",
-      "_aggregation": "mean, terminal, and first-to-last negative_elbo over all recorded evaluation epochs",
-      "results": {
-        "masked_vpc_gumbel": {
-          "negative_elbo": 13.791574289401373,
-          "terminal_negative_elbo": 13.2002112865448,
-          "elbo_reduction": 1.433306097984314,
-          "epochs": 60.0
-        },
-        "masked_vpc_marginal": {
-          "negative_elbo": 13.772501772642135,
-          "terminal_negative_elbo": 13.183270812034607,
-          "elbo_reduction": 1.5032576322555542,
-          "epochs": 60.0
-        }
-      }
+    "masked_vpc_gumbel": {
+      "status": "ok",
+      "parameters": 10725136,
+      "cross_entropy": 2.7047188941419176,
+      "distortion": 7.034733494959472,
+      "neg_entropy": -0.41132968607116077,
+      "masked_frames": 178743,
+      "phone_frame_error_rate": 42.311686277389526,
+      "best_layer": 4,
+      "layer_dev_error": [
+        60.18405556678772,
+        51.03532075881958,
+        45.50393223762512,
+        43.05821359157562,
+        42.9209440946579,
+        43.67302656173706,
+        44.13703680038452
+      ],
+      "layer_test_error": [
+        58.28865170478821,
+        50.11405348777771,
+        44.24624443054199,
+        42.365238070487976,
+        42.311686277389526,
+        42.69978702068329,
+        43.41913163661957
+      ]
+    },
+    "masked_vpc_marginal": {
+      "status": "ok",
+      "parameters": 10725136,
+      "cross_entropy": 2.691206726708135,
+      "distortion": 7.036597065503205,
+      "neg_entropy": -0.4046541741023055,
+      "masked_frames": 178743,
+      "phone_frame_error_rate": 41.94473922252655,
+      "best_layer": 4,
+      "layer_dev_error": [
+        60.16471982002258,
+        51.16872191429138,
+        45.297062397003174,
+        43.468087911605835,
+        42.96541213989258,
+        43.754228949546814,
+        44.44057643413544
+      ],
+      "layer_test_error": [
+        58.2800567150116,
+        50.135207176208496,
+        44.37715411186218,
+        42.51267910003662,
+        41.94473922252655,
+        42.358627915382385,
+        43.02111268043518
+      ]
     }
   }
 }

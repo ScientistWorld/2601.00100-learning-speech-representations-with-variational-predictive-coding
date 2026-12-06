@@ -1,29 +1,18 @@
 {
   "experiments": {
-    "pretraining_objective_scaled_librispeech": {
+    "speech_pretraining_scaled_librispeech": {
       "_split": "train",
       "results": {
         "hubert_obj": {
-          "negative_elbo": 9.533993976749233
-        },
-        "masked_vpc_gumbel": {
-          "negative_elbo": 9.328122703030228
-        },
-        "masked_vpc_marginal": {
-          "negative_elbo": 9.323149618109035
-        }
-      }
-    },
-    "downstream_phone_probe_scaled_librispeech": {
-      "_split": "train",
-      "results": {
-        "hubert_obj": {
+          "negative_elbo": 9.533993976749233,
           "phone_frame_error_rate": 43.197640776634216
         },
         "masked_vpc_gumbel": {
+          "negative_elbo": 9.328122703030228,
           "phone_frame_error_rate": 42.311686277389526
         },
         "masked_vpc_marginal": {
+          "negative_elbo": 9.323149618109035,
           "phone_frame_error_rate": 41.94473922252655
         }
       }

@@ -12,7 +12,12 @@ class Utterance:
     speaker: str
     chapter: str
     utterance_id: str
-    text: str
+    text: str = ""  # transcripts are never written to training manifests (the pool is unlabeled)
+
+
+def _row(utt: Utterance) -> str:
+    """Manifest line without the transcript: training manifests carry no labels."""
+    return json.dumps({k: v for k, v in utt.__dict__.items() if k != "text"}) + "\n"
 
 
 def find_librispeech_utterances(root: str | Path, split: str = "dev-clean") -> list[Utterance]:
@@ -62,7 +67,7 @@ def write_manifest(
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w") as f:
         for utt in utterances:
-            f.write(json.dumps(utt.__dict__) + "\n")
+            f.write(_row(utt))
 
 
 def write_per_speaker_manifest(
@@ -88,7 +93,7 @@ def write_per_speaker_manifest(
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w") as f:
         for utt in chosen:
-            f.write(json.dumps(utt.__dict__) + "\n")
+            f.write(_row(utt))
 
 
 def read_manifest(path: str | Path) -> list[Utterance]:

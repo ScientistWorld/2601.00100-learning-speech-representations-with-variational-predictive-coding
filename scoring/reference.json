@@ -1,96 +1,52 @@
 {
   "experiments": {
-    "pretraining_objective_scaled_librispeech": {
-      "description": "Pretraining objective comparison from the paper's Table 6 / Figure 2, adapted to the scaled LibriSpeech gym setting.",
-      "notes": "Reference values are the paper-reported full-scale objective numbers. Reproduced scores in scores.json are from the scaled LibriSpeech dev-clean gym and are expected to differ in absolute value while preserving the comparison protocol.",
-      "weight": 0.7,
+    "speech_pretraining_scaled_librispeech": {
+      "description": "Masked predictive speech pretraining on a fixed 10.6 h LibriSpeech pool, scored on held-out speakers by (a) the eq-5 negative ELBO of predicting masked frames (paper Sec. 6.3, Fig. 2, Table 6) and (b) frame-level phone classification error of a fixed linear probe on the frozen representations (paper Sec. 6.4, Table 2).",
+      "notes": "results hold the paper's own BASE numbers for the pretraining objective (Table 6, 'FINE-TUNING (OURS)' block: 12-layer 768-d Transformer, LibriSpeech 360 h, 150 epochs, K=100). The gym is scaled to a 6-layer 384-d Transformer (11 M parameter budget) on 12 utterances from each train-clean-100 speaker (10.6 h), with per-utterance feature normalisation and scoring on held-out speakers, so its absolute negative ELBO (about 9.0-9.2) is not on the paper's scale; only the ordering is expected to carry over. Table 6 reports the Gumbel variant only with a randomly initialised codebook (7.48); the gym's masked_vpc_gumbel uses k-means++ initialisation, whose curve the paper shows only in Fig. 2. The phone-probe numbers the paper reports (WSJ, linear probe on a 12-layer 360 h model) are not on the gym's scale (LibriSpeech frame error of a 6-layer 10.6 h model, about 40%) and are kept under _paper_downstream_phone_probe instead of results.",
+      "weight": 1.0,
       "primary_metric": "negative_elbo",
       "metrics": {
         "negative_elbo": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Mean held-slice negative ELBO from method-produced evaluation history; lower values indicate a better predictive pretraining objective."
+          "description": "Eq-5 variational bound per masked frame in nats (constant d/2 log 2pi omitted), computed by the evaluator on held-out speakers with fixed masks (span start probability 0.2, span 4), tau = 1, the submitted codebook and the submitted predictive logits. Upper-bounds the negative log-likelihood of the masked frames under the submitted predictive model; capped at the failure value 11.5."
         },
-        "terminal_negative_elbo": {
+        "phone_frame_error_rate": {
           "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Last held-slice negative ELBO value, which catches methods that only improve early or selectively visible evaluation points."
-        },
-        "elbo_reduction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Held-slice reduction in negative ELBO over the run, rewarding genuine optimization progress rather than isolated low points."
-        },
-        "elbo_improvement_vs_reference": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Held-slice objective improvement over the matched reference run in the same artifact."
-        },
-        "epochs": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Number of recorded training epochs, retained as a resource-budget constraint."
+          "coefficient": -0.6,
+          "description": "Frame-level phone classification error (%) of a linear softmax probe trained by the evaluator to convergence on the frozen hidden states of probe-train speakers; the layer is chosen on probe-dev speakers and the error reported on disjoint probe-test speakers. Failure value 100."
         }
       },
       "results": {
         "hubert_obj": {
           "type": "baseline",
-          "negative_elbo": 7.79,
-          "elbo_improvement_vs_reference": 0.0,
-          "epochs": 150
-        },
-        "masked_vpc_gumbel": {
-          "type": "proposed",
-          "negative_elbo": 7.48,
-          "elbo_improvement_vs_reference": 0.31,
-          "epochs": 150
+          "negative_elbo": 7.79
         },
         "masked_vpc_marginal": {
           "type": "proposed",
-          "negative_elbo": 7.50,
-          "elbo_improvement_vs_reference": 0.29,
-          "epochs": 150
-        }
-      }
-    },
-    "pretraining_objective_random_init_scaled_librispeech": {
-      "description": "Optimization comparison under random latent-inventory initialization from the paper's Table 6, adapted to the scaled LibriSpeech gym setting.",
-      "notes": "Reference values are the paper-reported full-scale random-initialization objective numbers. Reproduced scores in scores.json are from the scaled LibriSpeech dev-clean gym and are used to test the same comparison under the resource-limited setup.",
-      "weight": 0.3,
-      "primary_metric": "negative_elbo",
-      "metrics": {
-        "negative_elbo": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Mean held-slice negative ELBO under random latent-inventory initialization; lower values indicate better objective optimization."
+          "negative_elbo": 7.50
         },
-        "terminal_negative_elbo": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Last held-slice negative ELBO under random initialization, checking that gains persist through the end of training."
-        },
-        "elbo_reduction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Held-slice reduction in negative ELBO under random initialization, measuring optimization progress across the trajectory."
-        },
-        "epochs": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Number of recorded training epochs, retained as a resource-budget constraint."
+        "masked_vpc_gumbel": {
+          "type": "proposed",
+          "negative_elbo": 7.48
         }
       },
-      "results": {
-        "masked_vpc_gumbel": {
-          "type": "proposed",
-          "negative_elbo": 7.48,
-          "epochs": 150
-        },
-        "masked_vpc_marginal": {
-          "type": "proposed",
-          "negative_elbo": 8.70,
-          "epochs": 150
-        }
+      "_paper_downstream_phone_probe": {
+        "source": "Table 2: phone error rate (%) of a linear probe on WSJ (dev93 / eval92), best layer, 12-layer BASE pretrained on LibriSpeech 360 h",
+        "log_mel": {"per_dev93": 49.8, "per_eval92": 50.0},
+        "hubert_obj": {"per_dev93": 12.8, "per_eval92": 12.6},
+        "masked_vpc_gumbel": {"per_dev93": 11.8, "per_eval92": 11.3}
+      },
+      "_paper_random_init_codebook": {
+        "source": "Table 6 negative ELBO with a randomly initialised codebook (not scored in the gym; see HARDENING.md)",
+        "ours_base": {"masked_vpc_marginal_random_init": 8.70, "masked_vpc_gumbel_random_init": 7.48},
+        "fairseq_base": {"hubert_obj": 8.14, "masked_vpc_marginal": 7.91, "masked_vpc_marginal_random_init": 7.91, "masked_vpc_gumbel_random_init": 7.89}
+      },
+      "_paper_other_downstream": {
+        "source": "Tables 2 and 6 (not scored in the gym)",
+        "speaker_verification_eer_voxceleb": {"hubert_obj": 18.3, "masked_vpc_gumbel": 14.4},
+        "f0_rmse_hz_eval92": {"hubert_obj": 23.4, "masked_vpc_gumbel": 20.9},
+        "ctc_wer_dev93_eval92_no_lm": {"hubert_obj": [15.5, 12.5], "masked_vpc_marginal": [14.3, 11.0], "masked_vpc_marginal_random_init": [15.0, 11.7], "masked_vpc_gumbel_random_init": [14.1, 11.7]}
       }
     }
   }
