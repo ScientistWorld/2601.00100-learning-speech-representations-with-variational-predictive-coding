@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 2
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final hardening job: rescore reference alone with final evaluator, build no-training shortcuts, train 2x-budget variant and labels-in-training shortcut, rescore all saved variants/seeds/shortcuts (hardening/run_final.sh)"
+notes: "Iteration-12 hardening: rescore reference alone with final evaluators (fresh module copy per call, sealed test files, fixed probe width, always-reported reference entries), build+score new shortcuts before/after, rescore all saved variant/seed/shortcut exports. No training."

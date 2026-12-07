@@ -32,6 +32,8 @@ data/downloads/
 
 # Hidden-test downloads (test-clean audio + alignments), fetched by scripts/download.sh
 eval/test/downloads/
+# Test data sealed by an interrupted hidden-test run (restored on the next run)
+eval/test/.sealed-*/
 eval/train/downloads/
 # Hardening job work dirs (exports, training state); summaries are committed
 hardening/work/

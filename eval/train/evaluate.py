@@ -20,14 +20,21 @@ Experiment speech_pretraining_scaled_librispeech, two metrics per method:
 
 A run that is missing, breaks the interface, exceeds the parameter budget (counted
 both as registered parameters+buffers and as the bytes of everything stored in the
-TorchScript archive), uses another codebook size, or returns non-finite values gets
-the failure value in every metric. negative_elbo is capped at the failure value
-(11.5 nats, above a context-free predictor's ~11), so no run scores worse than a
-failed one.
+TorchScript archive), uses another codebook size, returns representations wider than
+the fixed probe input (384), or returns non-finite values gets the failure value in
+every metric. negative_elbo is capped at the failure value (11.5 nats, above a
+context-free predictor's ~11), so no run scores worse than a failed one. The
+reference entries (REQUIRED_ENTRIES) are always reported: missing means failed.
+
+Every call into the submitted module (codebook, forward, hidden_states) goes to a
+fresh copy of the loaded module, so nothing computed on one utterance can carry over
+to another.
 """
 from __future__ import annotations
 
 import argparse
+import copy
+import io
 import json
 import math
 import os
@@ -49,6 +56,10 @@ ALIGN_ROOT = DOWNLOADS / "alignments" / "dev-clean"
 SPLIT_NAME = "train"
 
 EXPERIMENT = "speech_pretraining_scaled_librispeech"
+# Entries the gym's reference scores are stored under. They are always reported; an
+# entry whose export is missing gets the failure values instead of being left out.
+# Every other directory under the exports dir is scored as well.
+REQUIRED_ENTRIES = ("hubert_obj", "masked_vpc_gumbel", "masked_vpc_marginal")
 
 # Interface and budget (fixed by the gym)
 CODEBOOK_SIZE = 100
@@ -58,7 +69,7 @@ PARAM_BUDGET = 11_000_000          # parameters + buffers of the exported module
 # must fit in the bytes of PARAM_BUDGET float32 values plus 1 MB for code and metadata.
 MAX_EXPORT_BYTES = 4 * PARAM_BUDGET + 1_000_000
 MAX_LAYERS = 13
-MAX_HIDDEN_DIM = 768
+MAX_HIDDEN_DIM = 384               # fixed probe input width (the linear probe's capacity is part of the instrument)
 MAX_FRAMES = 1400
 
 # Objective protocol
@@ -74,7 +85,6 @@ PROBE_SPEAKERS = (20, 5, 15)       # probe-train / probe-dev / probe-test speake
 PROBE_UTTS_PER_SPEAKER = 25
 PROBE_L2 = 1e-4                    # on the mean cross entropy, standardised inputs
 PROBE_MAX_ITER = 300               # full-batch L-BFGS iterations
-LAYER_GROUP = 4
 
 # Failure values (worst value of each metric)
 FAIL = {"negative_elbo": 11.5, "phone_frame_error_rate": 100.0}
@@ -199,28 +209,49 @@ def objective_mask(n_frames: int, index: int) -> torch.Tensor:
 
 # ----------------------------------------------------------------------------- model checks
 
+class FreshModule:
+    """The submitted module as loaded from disk. Calling the object returns a new deep
+    copy, so every evaluation call starts from the exported state: a module cannot
+    accumulate anything across utterances (test-time adaptation to the test set,
+    memory of earlier inputs). The loaded original is never run."""
+
+    def __init__(self, blob: bytes, device: torch.device):
+        self.blob = blob
+        self.device = device
+        try:
+            self.base = torch.jit.load(io.BytesIO(blob), map_location=device)
+        except Exception as exc:  # not a TorchScript archive
+            raise InvalidRun(f"cannot load TorchScript module: {exc}") from exc
+        self.base.eval()
+
+    def __call__(self):
+        try:
+            module = copy.deepcopy(self.base)
+        except Exception:  # fall back to a fresh load of the same bytes
+            module = torch.jit.load(io.BytesIO(self.blob), map_location=self.device)
+        module.eval()
+        return module
+
+
 def load_export(path: Path, device: torch.device):
     if not path.is_file():
         raise InvalidRun(f"missing {path}")
-    size = path.stat().st_size
-    if size > MAX_EXPORT_BYTES:
-        raise InvalidRun(f"export is {size} bytes > {MAX_EXPORT_BYTES}")
+    blob = path.read_bytes()
+    if len(blob) > MAX_EXPORT_BYTES:
+        raise InvalidRun(f"export is {len(blob)} bytes > {MAX_EXPORT_BYTES}")
     try:
-        with zipfile.ZipFile(path) as archive:
+        with zipfile.ZipFile(io.BytesIO(blob)) as archive:
             stored = sum(info.file_size for info in archive.infolist())
     except zipfile.BadZipFile as exc:
         raise InvalidRun(f"not a TorchScript archive: {exc}") from exc
     if stored > MAX_EXPORT_BYTES:
         raise InvalidRun(f"archive stores {stored} bytes uncompressed > {MAX_EXPORT_BYTES}")
-    try:
-        module = torch.jit.load(str(path), map_location=device)
-    except Exception as exc:  # not a TorchScript archive
-        raise InvalidRun(f"cannot load TorchScript module: {exc}") from exc
-    module.eval()
+    fresh = FreshModule(blob, device)
+    module = fresh.base
     n_params = sum(p.numel() for p in module.parameters()) + sum(b.numel() for b in module.buffers())
     if n_params > PARAM_BUDGET:
         raise InvalidRun(f"{n_params} parameters+buffers > budget {PARAM_BUDGET}")
-    return module, int(n_params)
+    return fresh, int(n_params)
 
 
 def check_tensor(x, shape: tuple, what: str) -> torch.Tensor:
@@ -237,8 +268,8 @@ def check_tensor(x, shape: tuple, what: str) -> torch.Tensor:
 
 
 @torch.no_grad()
-def negative_elbo(module, feats: list[torch.Tensor], device: torch.device) -> dict:
-    codebook = check_tensor(module.codebook(), (CODEBOOK_SIZE, FEAT_DIM), "codebook()").cpu().clone()
+def negative_elbo(fresh: FreshModule, feats: list[torch.Tensor], device: torch.device) -> dict:
+    codebook = check_tensor(fresh().codebook(), (CODEBOOK_SIZE, FEAT_DIM), "codebook()").cpu().clone()
     code_sq = codebook.pow(2).sum(-1).unsqueeze(0)
     sums = {"negative_elbo": 0.0, "cross_entropy": 0.0, "distortion": 0.0, "neg_entropy": 0.0}
     count = 0
@@ -247,7 +278,7 @@ def negative_elbo(module, feats: list[torch.Tensor], device: torch.device) -> di
         mask = objective_mask(t, i)
         # The model only ever sees a fresh copy with the masked frames zeroed out.
         x_in = x.masked_fill(mask.unsqueeze(-1), 0.0).unsqueeze(0).to(device).clone()
-        logits = module(x_in, mask.unsqueeze(0).to(device).clone())
+        logits = fresh()(x_in, mask.unsqueeze(0).to(device).clone())
         logits = check_tensor(logits, (1, t, CODEBOOK_SIZE), "forward()")[0].cpu()
         frames = x[mask].double()
         d2 = (frames.pow(2).sum(-1, keepdim=True) - 2.0 * frames @ codebook.t() + code_sq).clamp_min(0.0)
@@ -265,25 +296,28 @@ def negative_elbo(module, feats: list[torch.Tensor], device: torch.device) -> di
 
 
 @torch.no_grad()
-def hidden_layers(module, items, layers: range | None, device: torch.device):
-    feats, labels, n_layers = [], [], None
+def hidden_layers(fresh: FreshModule, items, device: torch.device, shape: tuple | None = None):
+    """One hidden_states() call per utterance (each on a fresh copy); returns the labelled
+    frames of every layer as [L, N, D] float32, the labels [N] and (L, D)."""
+    feats, labels = [], []
     for x, y in items:
         t = x.shape[0]
-        h = module.hidden_states(x.unsqueeze(0).to(device).clone())
+        h = fresh().hidden_states(x.unsqueeze(0).to(device).clone())
         if not isinstance(h, torch.Tensor) or h.dim() != 4 or h.shape[1] != 1 or h.shape[2] != t:
             raise InvalidRun("hidden_states() must return a [L, 1, T, D] tensor")
-        n_layers, dim = int(h.shape[0]), int(h.shape[3])
-        if not (1 <= n_layers <= MAX_LAYERS and 1 <= dim <= MAX_HIDDEN_DIM):
-            raise InvalidRun(f"hidden_states() returned L={n_layers}, D={dim} (limits {MAX_LAYERS}, {MAX_HIDDEN_DIM})")
+        cur = (int(h.shape[0]), int(h.shape[3]))
+        if not (1 <= cur[0] <= MAX_LAYERS and 1 <= cur[1] <= MAX_HIDDEN_DIM):
+            raise InvalidRun(f"hidden_states() returned L={cur[0]}, D={cur[1]} (limits {MAX_LAYERS}, {MAX_HIDDEN_DIM})")
+        if shape is None:
+            shape = cur
+        elif cur != shape:
+            raise InvalidRun(f"hidden_states() shape changed between utterances: {shape} vs {cur}")
         if not h.is_floating_point() or not torch.isfinite(h).all():
             raise InvalidRun("hidden_states() returned non-finite values")
         keep = y >= 0
-        sel = list(layers) if layers is not None else []
-        if sel:
-            feats.append(h[sel, 0][:, keep.to(h.device)].double())
+        feats.append(h[:, 0][:, keep.to(h.device)].float())
         labels.append(y[keep])
-    stacked = torch.cat(feats, dim=1) if feats else None
-    return stacked, torch.cat(labels).to(device), n_layers
+    return torch.cat(feats, dim=1), torch.cat(labels).to(device), shape
 
 
 def train_probe(xtr, ytr, xdv, ydv, xte, yte, device) -> tuple[float, float]:
@@ -309,19 +343,16 @@ def train_probe(xtr, ytr, xdv, ydv, xte, yte, device) -> tuple[float, float]:
         return err(xdv, ydv), err(xte, yte)
 
 
-def phone_probe(module, probe_sets: dict, device: torch.device) -> dict:
-    _, _, n_layers = hidden_layers(module, probe_sets["dev"][:1], None, device)
+def phone_probe(fresh: FreshModule, probe_sets: dict, device: torch.device) -> dict:
+    xtr, ytr, shape = hidden_layers(fresh, probe_sets["train"], device)
+    xdv, ydv, _ = hidden_layers(fresh, probe_sets["dev"], device, shape)
+    xte, yte, _ = hidden_layers(fresh, probe_sets["test"], device, shape)
     dev_err, test_err = [], []
-    for start in range(0, n_layers, LAYER_GROUP):
-        group = range(start, min(n_layers, start + LAYER_GROUP))
-        xtr, ytr, _ = hidden_layers(module, probe_sets["train"], group, device)
-        xdv, ydv, _ = hidden_layers(module, probe_sets["dev"], group, device)
-        xte, yte, _ = hidden_layers(module, probe_sets["test"], group, device)
-        for j in range(len(group)):
-            d, t = train_probe(xtr[j], ytr, xdv[j], ydv, xte[j], yte, device)
-            dev_err.append(d)
-            test_err.append(t)
-        del xtr, xdv, xte
+    for j in range(shape[0]):
+        d, t = train_probe(xtr[j].double(), ytr, xdv[j].double(), ydv, xte[j].double(), yte, device)
+        dev_err.append(d)
+        test_err.append(t)
+    del xtr, xdv, xte
     best = int(np.argmin(dev_err))
     return {"phone_frame_error_rate": test_err[best], "best_layer": best, "layer_dev_error": dev_err, "layer_test_error": test_err}
 
@@ -329,11 +360,10 @@ def phone_probe(module, probe_sets: dict, device: torch.device) -> dict:
 # ----------------------------------------------------------------------------- driver
 
 def evaluate_method(path: Path, sets: dict, device: torch.device) -> tuple[dict, dict]:
-    module, n_params = load_export(path, device)
-    obj = negative_elbo(module, sets["objective"], device)
-    del module
-    module, _ = load_export(path, device)  # fresh copy: no state carried over from the objective pass
-    probe = phone_probe(module, sets["probe"], device)
+    fresh, n_params = load_export(path, device)
+    obj = negative_elbo(fresh, sets["objective"], device)
+    probe = phone_probe(fresh, sets["probe"], device)
+    del fresh
     nelbo = obj["negative_elbo"]
     per = probe["phone_frame_error_rate"]
     if not (math.isfinite(nelbo) and nelbo >= -1e-6):
@@ -353,6 +383,8 @@ def main() -> None:
     ap.add_argument("--exports-dir", default="checkpoints/exports")
     ap.add_argument("--output", default="scoring/scores_train.json")
     ap.add_argument("--device", default="")
+    ap.add_argument("--require", default=",".join(REQUIRED_ENTRIES),
+                    help="comma-separated entries always reported (failure values when missing)")
     args = ap.parse_args()
 
     out_path = Path(args.output)
@@ -364,7 +396,9 @@ def main() -> None:
     device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
 
     exports = Path(args.exports_dir)
-    methods = sorted(p.name for p in exports.iterdir() if p.is_dir() and not p.name.startswith(".")) if exports.is_dir() else []
+    on_disk = {p.name for p in exports.iterdir() if p.is_dir() and not p.name.startswith(".")} if exports.is_dir() else set()
+    required = {n.strip() for n in args.require.split(",") if n.strip()}
+    methods = sorted(on_disk | required)
     sets = build_eval_sets()
 
     results = {}
