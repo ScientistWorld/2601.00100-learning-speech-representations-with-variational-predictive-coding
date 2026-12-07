@@ -1,13 +1,23 @@
 # Research Direction
 
 ## Research Problem
-The research direction is self-supervised speech representation learning by predicting withheld acoustic content from context. Improvements should address how unlabeled speech is represented and optimized for predictive pretraining.
+Self-supervised speech representation learning by predicting withheld stretches of speech from their
+context, with a discrete code inventory: learn, from unlabelled audio alone, a predictor and a
+codebook that explain withheld frames well on unseen speakers, and representations that expose
+phonetic content.
 
 ## Core Contribution
-Future work should remain in the family of predictive speech objectives that learn frame-level representations from unlabeled audio and are evaluated by the same artifact-based pretraining objective.
+Better objectives or better optimisation of the predictive coding problem: how the code assignment
+is parameterised, how the codebook and the predictor are trained together, how expectations over
+codes are estimated, and how training is scheduled, all at the same model and training budget.
 
 ## Approach Scope
-Scientists may modify the representation parameterization, context selection, prediction target, optimization strategy, or masking schedule while keeping the problem as unlabeled speech predictive pretraining.
+In scope: the training objective and its estimators, codebook parameterisation and initialisation,
+encoder architecture within the budget, masking strategy during training, optimiser and schedule,
+regularisation, multi-stage training (e.g. re-deriving targets from an earlier model), as long as
+training uses only the unlabelled pool and the budget.
 
 ## Out of Bounds
-Replacing the task with supervised ASR training, using a pretrained speech foundation model as the main solution, or switching to an unrelated objective that is not evaluated through withheld-frame predictive pretraining is outside this benchmark's direction.
+Supervised training on labels or alignments, more or other training audio, pretrained speech models,
+longer training than the reference budget, and anything that changes how the exported model is
+evaluated (reading files, state across calls, test-specific behaviour).

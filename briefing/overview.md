@@ -13,4 +13,4 @@ HuBERT-style masked unit prediction is treated as a special case of a variationa
 
 - Table 6 reports lower negative ELBO for Gumbel Masked-VPC than HuBERT Obj in the authors' setup.
 - Table 2 reports better phone classification, speaker verification, and f0 tracking for Masked-VPC than HuBERT Obj.
-- The workspace targets the core objective-comparison claim on a scaled LibriSpeech setup.
+- The workspace measures the objective comparison (Table 6) and the phone-probe transfer (Table 2) on a scaled LibriSpeech setup: a 10.6 h unlabelled training pool and held-out speakers for evaluation. On the hidden test, both proposed variants lower the bound by 0.19 nats and the phone frame error by 0.7-1.6 points relative to the HuBERT objective, consistently over 3 seeds.

@@ -14,7 +14,7 @@
         "phone_frame_error_rate": {
           "higher_is_better": false,
           "coefficient": -0.6,
-          "description": "Frame-level phone classification error (%) of a linear softmax probe trained by the evaluator to convergence on the frozen hidden states of probe-train speakers; the layer is chosen on probe-dev speakers and the error reported on disjoint probe-test speakers. Failure value 100."
+          "description": "Frame-level phone classification error (%) of a linear softmax probe trained by the evaluator to convergence on the frozen hidden states (at most 13 layers of at most 384 dimensions, a fixed probe capacity) of probe-train speakers; the layer is chosen on probe-dev speakers and the error reported on disjoint probe-test speakers. Failure value 100."
         }
       },
       "results": {

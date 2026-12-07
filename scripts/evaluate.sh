@@ -6,7 +6,7 @@
 # Export contract (see briefing/evaluation.md): a TorchScript module with
 #   forward(features[B,T,80], mask[B,T] bool) -> logits[B,T,100]
 #   codebook() -> [100,80]
-#   hidden_states(features[B,T,80]) -> [L,B,T,D]
+#   hidden_states(features[B,T,80]) -> [L,B,T,D], L <= 13, D <= 384
 #
 # Usage: bash scripts/evaluate.sh [EXPORTS_DIR]
 set -euo pipefail

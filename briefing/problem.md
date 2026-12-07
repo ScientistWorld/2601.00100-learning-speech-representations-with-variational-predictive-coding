@@ -10,4 +10,4 @@ Better unlabeled speech pretraining reduces dependence on labeled speech corpora
 
 ## Success Criteria
 
-A successful solution lowers the self-supervised predictive objective on held-out masked frames and, at larger scale, transfers that improvement to downstream speech evaluations without relying on labels during pretraining.
+A successful solution lowers the self-supervised predictive objective on withheld frames of speakers it never trained on, and produces frame representations from which phone identity is more linearly accessible, using only the fixed unlabelled training pool, the same model budget and the same training budget as the reference.

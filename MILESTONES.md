@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-12-07] - core_claim_plus (hardening, iteration 12)
+- Hidden test and visible evaluator score exported models on held-out speakers (rebuilt in iteration 11): eq-5 negative ELBO and a linear phone probe. Reference (hidden): Masked-VPC marginal 9.040 / 40.07 %, Gumbel 9.040 / 40.49 %, HuBERT objective 9.232 / 41.20 %; the paper's direction holds in 3/3 seeds (0.19 nats, about 16 seed sd).
+- Iteration-12 fixes: fresh module copy per call, test data sealed while submitted code runs (closes a run-time read of the test alignments that scored 0 % PER), probe width fixed at 384 (closes a layer-concatenation trick), reference entries always reported. See HARDENING.md.
+- Milestone unchanged: the objective claim and the phone-probe transfer are reproduced at scale; other downstream tasks, Future-VPC, Masked-NCE and second-iteration training are not.
+
 ### [2026-06-01 22:29] - core_claim_plus
 - Final verification kept the milestone at `core_claim_plus`.
 - Confirmed artifact-based evaluation, method-agnostic problem documentation, clean data/eval separation, verified download URL, shell syntax, Python compilation, and `python validate.py --compare`.

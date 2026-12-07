@@ -1,3 +1,5 @@
+> **Superseded.** This file describes the gym before it was rebuilt in iterations 11–12 (the original version scored self-reported training curves). The current design, evaluation and hardening results are in `HARDENING.md`, `briefing/evaluation.md` and `scoring/`.
+
 # Progress
 
 ## What Works

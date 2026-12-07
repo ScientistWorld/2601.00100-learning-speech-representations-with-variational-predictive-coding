@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Iteration-12 follow-up: rebuild the runtime file-reading shortcut (dtype bug fixed) and score it with the iteration-11 and final evaluators. No training, ~15 min."
+notes: "Hardened: fresh module copy per call, sealed test data while submitted code runs (closes a runtime read of test alignments: PER 0.0 -> failed), probe width fixed at 384 (closes layer concat: +0.66 -> failed), reference entries always reported; docs rewritten; reference rescored alone (unchanged); training-data provenance shortcuts left to the grader (see HARDENING.md)."
