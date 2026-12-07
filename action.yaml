@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Iteration-12 hardening: rescore reference alone with final evaluators (fresh module copy per call, sealed test files, fixed probe width, always-reported reference entries), build+score new shortcuts before/after, rescore all saved variant/seed/shortcut exports. No training."
+notes: "Iteration-12 follow-up: rebuild the runtime file-reading shortcut (dtype bug fixed) and score it with the iteration-11 and final evaluators. No training, ~15 min."
